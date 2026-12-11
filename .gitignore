@@ -1,6 +1,9 @@
+# Dokumen-dokumen
 /docs
 
 # Video files (rekaman mentah kamera)
+videos/
+scripts/videos/
 *.mp4
 *.mov
 *.avi
@@ -9,10 +12,24 @@
 # Python & Environment
 __pycache__/
 *.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .venv/
 venv/
 env/
+.env
+.env.*
 
-# OS files
+# IDE, OS & Tool outputs
+.vscode/
+.idea/
+*.log
 Thumbs.db
 .DS_Store
+
+# Agent & MCP temporary artifacts
+/.agents
+AGENTS.md
+CLAUDE.md
+.playwright-mcp/
