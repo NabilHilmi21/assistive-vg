@@ -1,5 +1,11 @@
-# Dokumen-dokumen
+# Dokumen-dokumen & materi internal
 /docs
+/materi-lms
+
+# Internal tests & coverage
+/tests
+.coverage
+htmlcov/
 
 # Video files (rekaman mentah kamera)
 videos/
@@ -11,25 +17,40 @@ scripts/videos/
 
 # Python & Environment
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.ipynb_checkpoints/
+.cache/
 .venv/
 venv/
 env/
 .env
 .env.*
 
-# IDE, OS & Tool outputs
+# IDE, OS, DB & Tool outputs
 .vscode/
 .idea/
 *.log
+*.sqlite3
+*.db
+tmp/
+temp/
 Thumbs.db
+desktop.ini
 .DS_Store
 
 # Agent & MCP temporary artifacts
 /.agents
+/.claude
+/.gemini
 AGENTS.md
 CLAUDE.md
+GEMINI.md
 .playwright-mcp/
+
+# Model weights
+*.pt
+*.pth
+*.safetensors
