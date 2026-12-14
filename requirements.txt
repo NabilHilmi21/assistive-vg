@@ -1,0 +1,17 @@
+# Versi terpin sesuai lingkungan lokal (Python 3.14.3, CPU)
+torch==2.13.0
+torchvision==0.28.0
+transformers==5.27.1
+sentencepiece==0.2.3
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface-hub==2.4.0
+ultralytics==8.4.110
+streamlit==1.57.0
+opencv-python==5.0.0.93
+pillow==12.3.0
+pandas==3.0.2
+scipy==1.17.1
+numpy==2.3.5
+gTTS==2.2.4
+pyttsx3==2.99
