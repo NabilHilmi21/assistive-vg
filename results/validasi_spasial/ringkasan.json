@@ -1,0 +1,130 @@
+{
+  "split": "validation",
+  "text_threshold_gdino": 0.25,
+  "sumber_awal": "results/validasi_lengkap",
+  "sha256_awal": {
+    "ambang.json": "55ae03e78248d4bcc6017b0b61221d02462511db5809ad18565d05d6ae435ef5",
+    "owlv2.jsonl": "11d9af49b666607fae57f15c26002178bc6fcf3e6fe07c9be31f8b3aa75566a9",
+    "gdino.jsonl": "54c993b485991f67b623780359e2d2faa12b46aae2b3881b98a8d9e2864c3000",
+    "owlv2_config.json": "36516e0da03f157dc0bdc65b51dc3cb4387a33fd0cbb38faaca594f0414049dd",
+    "gdino_config.json": "8d3c430725d151f5af0d7a53d7dd1f69e1436ff5bb9ad99e9cff7ef52ca93476"
+  },
+  "lingkungan": "CPU Ryzen 7 7435HS, 16 GB, 6 thread, batch 1, 3 pemanasan per model. Kolom forwards berisi detik tiap forward. Kolom total mencakup masukan RGB sampai arah dan jarak, tanpa TTS.",
+  "ketidakpastian": "Wilson 95% untuk proporsi, bootstrap persentil 95% (1000 sampel, seed 42) untuk mIoU. Unit pengambilan sampel adalah kueri, tanpa koreksi klaster video.",
+  "desain": "Utuh memakai kueri lengkap. Kontrol memilih target skor tertinggi dari kandidat yang sama dengan resolver. Resolver memakai acuan terbaik dan kembali ke kontrol bila acuan hilang.",
+  "prosedur": "Ambang tetap dari validasi_lengkap, skor > ambang pada target dan acuan. IoU >= 0,5. Hanya 12 kueri relasi per model diinferensikan kembali. 48 lainnya identik, termasuk 20 negatif nonspasial.",
+  "batasan": "Hanya empat video. Interval per kueri dapat terlalu sempit. Arah acuan dihitung dari anotasi. Waktu mentah pada ambang awal untuk diagnostik saja. Filter kecerahan nonaktif.",
+  "sensitivitas": "Eksploratif. Ulangi seleksi dari seluruh kandidat per ambang dengan aturan validasi_lengkap. Tidak mengubah ambang perbandingan atau aplikasi.",
+  "owlv2": {
+    "ambang": 0.269,
+    "mode": {
+      "spasial": 7,
+      "tanpa_acuan": 2,
+      "arah_tidak_cocok": 2,
+      "tanpa_target": 1
+    },
+    "utuh": {
+      "semua": {
+        "tepat": 21,
+        "alarm palsu": 5,
+        "salah lokasi": 14,
+        "tidak ditemukan": 5,
+        "ditolak benar": 15
+      },
+      "relasi": {
+        "salah lokasi": 8,
+        "tidak ditemukan": 2,
+        "tepat": 2
+      }
+    },
+    "kontrol": {
+      "semua": {
+        "tepat": 23,
+        "alarm palsu": 5,
+        "salah lokasi": 13,
+        "tidak ditemukan": 4,
+        "ditolak benar": 15
+      },
+      "relasi": {
+        "salah lokasi": 7,
+        "tepat": 4,
+        "tidak ditemukan": 1
+      }
+    },
+    "resolver": {
+      "semua": {
+        "tepat": 27,
+        "alarm palsu": 5,
+        "salah lokasi": 7,
+        "tidak ditemukan": 6,
+        "ditolak benar": 15
+      },
+      "relasi": {
+        "tepat": 8,
+        "salah lokasi": 1,
+        "tidak ditemukan": 3
+      }
+    },
+    "eksplorasi": {
+      "ambang": 0.372,
+      "tepat": 21,
+      "alarm": 1
+    }
+  },
+  "gdino": {
+    "ambang": 0.373,
+    "mode": {
+      "tanpa_acuan": 3,
+      "arah_tidak_cocok": 2,
+      "spasial": 6,
+      "tanpa_target": 1
+    },
+    "utuh": {
+      "semua": {
+        "tepat": 20,
+        "alarm palsu": 13,
+        "salah lokasi": 16,
+        "ditolak benar": 7,
+        "tidak ditemukan": 4
+      },
+      "relasi": {
+        "salah lokasi": 6,
+        "tepat": 3,
+        "tidak ditemukan": 3
+      }
+    },
+    "kontrol": {
+      "semua": {
+        "tepat": 21,
+        "alarm palsu": 13,
+        "salah lokasi": 17,
+        "ditolak benar": 7,
+        "tidak ditemukan": 2
+      },
+      "relasi": {
+        "salah lokasi": 7,
+        "tepat": 4,
+        "tidak ditemukan": 1
+      }
+    },
+    "resolver": {
+      "semua": {
+        "tepat": 23,
+        "alarm palsu": 13,
+        "salah lokasi": 13,
+        "ditolak benar": 7,
+        "tidak ditemukan": 4
+      },
+      "relasi": {
+        "salah lokasi": 3,
+        "tepat": 6,
+        "tidak ditemukan": 3
+      }
+    },
+    "eksplorasi": {
+      "ambang": 0.51,
+      "tepat": 20,
+      "alarm": 10
+    }
+  }
+}
