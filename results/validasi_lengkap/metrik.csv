@@ -1,0 +1,409 @@
+﻿model,tahap,ambang,kelompok,metrik,n,jumlah,nilai,metode,bawah_95,atas_95
+owlv2,baseline,0.1,semua,Acc@1,40,23,0.575,Wilson,0.42194800436059987,0.7149083147518411
+owlv2,baseline,0.1,semua,FAR,20,15,0.75,Wilson,0.5312949900419365,0.888139947210597
+owlv2,baseline,0.1,semua,mIoU,40,,0.538308038937774,bootstrap,0.3964082282022358,0.6694812880568668
+owlv2,baseline,0.1,semua,Center-hit,40,26,0.65,Wilson,0.4950559699353739,0.7786566682895086
+owlv2,baseline,0.1,semua,Jam tepat,40,22,0.55,Wilson,0.39828829888440775,0.6929492471905531
+owlv2,baseline,0.1,semua,Jam ±1,40,28,0.7,Wilson,0.545696893456796,0.8192532908430471
+owlv2,baseline,0.1,semua,Jam tepat | IoU >= 0.5,23,22,0.9565217391304348,Wilson,0.7900841350594088,0.9922835330378734
+owlv2,baseline,0.1,semua,Jam ±1 | IoU >= 0.5,23,22,0.9565217391304348,Wilson,0.7900841350594088,0.9922835330378734
+owlv2,baseline,0.1,tipe=nama_benda,Acc@1,12,9,0.75,Wilson,0.46768966087934005,0.9110599603710386
+owlv2,baseline,0.1,tipe=nama_benda,mIoU,12,,0.6876858339185298,bootstrap,0.4649535789753554,0.8680310599836226
+owlv2,baseline,0.1,tipe=nama_benda,Center-hit,12,11,0.9166666666666666,Wilson,0.6461140782014047,0.9851352905492264
+owlv2,baseline,0.1,tipe=nama_benda,Jam tepat,12,8,0.6666666666666666,Wilson,0.3906175873976139,0.8618821601026385
+owlv2,baseline,0.1,tipe=nama_benda,Jam ±1,12,9,0.75,Wilson,0.46768966087934005,0.9110599603710386
+owlv2,baseline,0.1,tipe=nama_benda,Jam tepat | IoU >= 0.5,9,8,0.8888888888888888,Wilson,0.5649937852319399,0.9801096286728695
+owlv2,baseline,0.1,tipe=nama_benda,Jam ±1 | IoU >= 0.5,9,8,0.8888888888888888,Wilson,0.5649937852319399,0.9801096286728695
+owlv2,baseline,0.1,tipe=atribut,Acc@1,16,12,0.75,Wilson,0.5050123107060135,0.8981809801576265
+owlv2,baseline,0.1,tipe=atribut,mIoU,16,,0.719636004062696,bootstrap,0.506927046351361,0.8877300252034603
+owlv2,baseline,0.1,tipe=atribut,Center-hit,16,13,0.8125,Wilson,0.5699064013154177,0.9340852122641324
+owlv2,baseline,0.1,tipe=atribut,Jam tepat,16,12,0.75,Wilson,0.5050123107060135,0.8981809801576265
+owlv2,baseline,0.1,tipe=atribut,Jam ±1,16,14,0.875,Wilson,0.6397666856325173,0.9650232506629428
+owlv2,baseline,0.1,tipe=atribut,Jam tepat | IoU >= 0.5,12,12,1.0,Wilson,0.7574992425007574,1.0
+owlv2,baseline,0.1,tipe=atribut,Jam ±1 | IoU >= 0.5,12,12,1.0,Wilson,0.7574992425007574,1.0
+owlv2,baseline,0.1,tipe=negatif,FAR,20,15,0.75,Wilson,0.5312949900419365,0.888139947210597
+owlv2,baseline,0.1,tipe=relasi,Acc@1,12,2,0.16666666666666666,Wilson,0.04696414761482223,0.44803635738467273
+owlv2,baseline,0.1,tipe=relasi,mIoU,12,,0.1471596237904558,bootstrap,0.0,0.36141139318668486
+owlv2,baseline,0.1,tipe=relasi,Center-hit,12,2,0.16666666666666666,Wilson,0.04696414761482223,0.44803635738467273
+owlv2,baseline,0.1,tipe=relasi,Jam tepat,12,2,0.16666666666666666,Wilson,0.04696414761482223,0.44803635738467273
+owlv2,baseline,0.1,tipe=relasi,Jam ±1,12,5,0.4166666666666667,Wilson,0.19325746190524654,0.6804926643446272
+owlv2,baseline,0.1,tipe=relasi,Jam tepat | IoU >= 0.5,2,2,1.0,Wilson,0.34237195288961925,1.0
+owlv2,baseline,0.1,tipe=relasi,Jam ±1 | IoU >= 0.5,2,2,1.0,Wilson,0.34237195288961925,1.0
+owlv2,baseline,0.1,pencahayaan=redup,Acc@1,10,3,0.3,Wilson,0.10778928748621183,0.6032267800204347
+owlv2,baseline,0.1,pencahayaan=redup,FAR,5,4,0.8,Wilson,0.3755282641185388,0.9637768390302125
+owlv2,baseline,0.1,pencahayaan=redup,mIoU,10,,0.2820105240097376,bootstrap,0.0908221028412491,0.5541732600658859
+owlv2,baseline,0.1,pencahayaan=redup,Center-hit,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+owlv2,baseline,0.1,pencahayaan=redup,Jam tepat,10,3,0.3,Wilson,0.10778928748621183,0.6032267800204347
+owlv2,baseline,0.1,pencahayaan=redup,Jam ±1,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+owlv2,baseline,0.1,pencahayaan=redup,Jam tepat | IoU >= 0.5,3,3,1.0,Wilson,0.43849391955098227,1.0
+owlv2,baseline,0.1,pencahayaan=redup,Jam ±1 | IoU >= 0.5,3,3,1.0,Wilson,0.43849391955098227,1.0
+owlv2,baseline,0.1,pencahayaan=terang,Acc@1,20,13,0.65,Wilson,0.43285051021946463,0.8188104521320554
+owlv2,baseline,0.1,pencahayaan=terang,FAR,10,7,0.7,Wilson,0.39677321997956516,0.892210712513788
+owlv2,baseline,0.1,pencahayaan=terang,mIoU,20,,0.600738223450339,bootstrap,0.4056773406714561,0.7747947086790001
+owlv2,baseline,0.1,pencahayaan=terang,Center-hit,20,14,0.7,Wilson,0.4810232237710206,0.854524726031006
+owlv2,baseline,0.1,pencahayaan=terang,Jam tepat,20,12,0.6,Wilson,0.3865779423152061,0.7811960325858074
+owlv2,baseline,0.1,pencahayaan=terang,Jam ±1,20,16,0.8,Wilson,0.5839782779742401,0.9193436467288
+owlv2,baseline,0.1,pencahayaan=terang,Jam tepat | IoU >= 0.5,13,12,0.9230769230769231,Wilson,0.6668546607175265,0.9862899336203037
+owlv2,baseline,0.1,pencahayaan=terang,Jam ±1 | IoU >= 0.5,13,12,0.9230769230769231,Wilson,0.6668546607175265,0.9862899336203037
+owlv2,baseline,0.1,pencahayaan=kontras,Acc@1,10,7,0.7,Wilson,0.39677321997956516,0.892210712513788
+owlv2,baseline,0.1,pencahayaan=kontras,FAR,5,4,0.8,Wilson,0.3755282641185388,0.9637768390302125
+owlv2,baseline,0.1,pencahayaan=kontras,mIoU,10,,0.6697451848406806,bootstrap,0.413989214258241,0.9104471883367605
+owlv2,baseline,0.1,pencahayaan=kontras,Center-hit,10,8,0.8,Wilson,0.49015684672072335,0.9433190520193067
+owlv2,baseline,0.1,pencahayaan=kontras,Jam tepat,10,7,0.7,Wilson,0.39677321997956516,0.892210712513788
+owlv2,baseline,0.1,pencahayaan=kontras,Jam ±1,10,8,0.8,Wilson,0.49015684672072335,0.9433190520193067
+owlv2,baseline,0.1,pencahayaan=kontras,Jam tepat | IoU >= 0.5,7,7,1.0,Wilson,0.6456611570247934,1.0
+owlv2,baseline,0.1,pencahayaan=kontras,Jam ±1 | IoU >= 0.5,7,7,1.0,Wilson,0.6456611570247934,1.0
+owlv2,baseline,0.1,video_id=kerja_redup_02,Acc@1,10,3,0.3,Wilson,0.10778928748621183,0.6032267800204347
+owlv2,baseline,0.1,video_id=kerja_redup_02,FAR,5,4,0.8,Wilson,0.3755282641185388,0.9637768390302125
+owlv2,baseline,0.1,video_id=kerja_redup_02,mIoU,10,,0.2820105240097376,bootstrap,0.0908221028412491,0.5541732600658859
+owlv2,baseline,0.1,video_id=kerja_redup_02,Center-hit,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+owlv2,baseline,0.1,video_id=kerja_redup_02,Jam tepat,10,3,0.3,Wilson,0.10778928748621183,0.6032267800204347
+owlv2,baseline,0.1,video_id=kerja_redup_02,Jam ±1,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+owlv2,baseline,0.1,video_id=kerja_redup_02,Jam tepat | IoU >= 0.5,3,3,1.0,Wilson,0.43849391955098227,1.0
+owlv2,baseline,0.1,video_id=kerja_redup_02,Jam ±1 | IoU >= 0.5,3,3,1.0,Wilson,0.43849391955098227,1.0
+owlv2,baseline,0.1,video_id=kerja_terang_03,Acc@1,10,7,0.7,Wilson,0.39677321997956516,0.892210712513788
+owlv2,baseline,0.1,video_id=kerja_terang_03,FAR,5,3,0.6,Wilson,0.23071993220883708,0.8823817688407467
+owlv2,baseline,0.1,video_id=kerja_terang_03,mIoU,10,,0.6625393232309369,bootstrap,0.37940090352404143,0.9313699600042558
+owlv2,baseline,0.1,video_id=kerja_terang_03,Center-hit,10,7,0.7,Wilson,0.39677321997956516,0.892210712513788
+owlv2,baseline,0.1,video_id=kerja_terang_03,Jam tepat,10,7,0.7,Wilson,0.39677321997956516,0.892210712513788
+owlv2,baseline,0.1,video_id=kerja_terang_03,Jam ±1,10,10,1.0,Wilson,0.7224598312333834,1.0
+owlv2,baseline,0.1,video_id=kerja_terang_03,Jam tepat | IoU >= 0.5,7,7,1.0,Wilson,0.6456611570247934,1.0
+owlv2,baseline,0.1,video_id=kerja_terang_03,Jam ±1 | IoU >= 0.5,7,7,1.0,Wilson,0.6456611570247934,1.0
+owlv2,baseline,0.1,video_id=kerja_terang_05,Acc@1,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+owlv2,baseline,0.1,video_id=kerja_terang_05,FAR,5,4,0.8,Wilson,0.3755282641185388,0.9637768390302125
+owlv2,baseline,0.1,video_id=kerja_terang_05,mIoU,10,,0.5389371236697411,bootstrap,0.28256333176208676,0.7880730385448073
+owlv2,baseline,0.1,video_id=kerja_terang_05,Center-hit,10,7,0.7,Wilson,0.39677321997956516,0.892210712513788
+owlv2,baseline,0.1,video_id=kerja_terang_05,Jam tepat,10,5,0.5,Wilson,0.23658959361548731,0.7634104063845126
+owlv2,baseline,0.1,video_id=kerja_terang_05,Jam ±1,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+owlv2,baseline,0.1,video_id=kerja_terang_05,Jam tepat | IoU >= 0.5,6,5,0.8333333333333334,Wilson,0.43649056343635395,0.9699474141282697
+owlv2,baseline,0.1,video_id=kerja_terang_05,Jam ±1 | IoU >= 0.5,6,5,0.8333333333333334,Wilson,0.43649056343635395,0.9699474141282697
+owlv2,baseline,0.1,video_id=kerja_kontras_02,Acc@1,10,7,0.7,Wilson,0.39677321997956516,0.892210712513788
+owlv2,baseline,0.1,video_id=kerja_kontras_02,FAR,5,4,0.8,Wilson,0.3755282641185388,0.9637768390302125
+owlv2,baseline,0.1,video_id=kerja_kontras_02,mIoU,10,,0.6697451848406806,bootstrap,0.413989214258241,0.9104471883367605
+owlv2,baseline,0.1,video_id=kerja_kontras_02,Center-hit,10,8,0.8,Wilson,0.49015684672072335,0.9433190520193067
+owlv2,baseline,0.1,video_id=kerja_kontras_02,Jam tepat,10,7,0.7,Wilson,0.39677321997956516,0.892210712513788
+owlv2,baseline,0.1,video_id=kerja_kontras_02,Jam ±1,10,8,0.8,Wilson,0.49015684672072335,0.9433190520193067
+owlv2,baseline,0.1,video_id=kerja_kontras_02,Jam tepat | IoU >= 0.5,7,7,1.0,Wilson,0.6456611570247934,1.0
+owlv2,baseline,0.1,video_id=kerja_kontras_02,Jam ±1 | IoU >= 0.5,7,7,1.0,Wilson,0.6456611570247934,1.0
+owlv2,baseline,0.1,kepadatan=sedang,Acc@1,20,10,0.5,Wilson,0.2992949144298199,0.7007050855701801
+owlv2,baseline,0.1,kepadatan=sedang,FAR,10,7,0.7,Wilson,0.39677321997956516,0.892210712513788
+owlv2,baseline,0.1,kepadatan=sedang,mIoU,20,,0.4722749236203373,bootstrap,0.24220601814852558,0.6644318984462145
+owlv2,baseline,0.1,kepadatan=sedang,Center-hit,20,11,0.55,Wilson,0.3420820083075997,0.7418049791429071
+owlv2,baseline,0.1,kepadatan=sedang,Jam tepat,20,10,0.5,Wilson,0.2992949144298199,0.7007050855701801
+owlv2,baseline,0.1,kepadatan=sedang,Jam ±1,20,14,0.7,Wilson,0.4810232237710206,0.854524726031006
+owlv2,baseline,0.1,kepadatan=sedang,Jam tepat | IoU >= 0.5,10,10,1.0,Wilson,0.7224598312333834,1.0
+owlv2,baseline,0.1,kepadatan=sedang,Jam ±1 | IoU >= 0.5,10,10,1.0,Wilson,0.7224598312333834,1.0
+owlv2,baseline,0.1,kepadatan=padat,Acc@1,20,13,0.65,Wilson,0.43285051021946463,0.8188104521320554
+owlv2,baseline,0.1,kepadatan=padat,FAR,10,8,0.8,Wilson,0.49015684672072335,0.9433190520193067
+owlv2,baseline,0.1,kepadatan=padat,mIoU,20,,0.6043411542552108,bootstrap,0.4211465046627203,0.7764122469301585
+owlv2,baseline,0.1,kepadatan=padat,Center-hit,20,15,0.75,Wilson,0.5312949900419365,0.888139947210597
+owlv2,baseline,0.1,kepadatan=padat,Jam tepat,20,12,0.6,Wilson,0.3865779423152061,0.7811960325858074
+owlv2,baseline,0.1,kepadatan=padat,Jam ±1,20,14,0.7,Wilson,0.4810232237710206,0.854524726031006
+owlv2,baseline,0.1,kepadatan=padat,Jam tepat | IoU >= 0.5,13,12,0.9230769230769231,Wilson,0.6668546607175265,0.9862899336203037
+owlv2,baseline,0.1,kepadatan=padat,Jam ±1 | IoU >= 0.5,13,12,0.9230769230769231,Wilson,0.6668546607175265,0.9862899336203037
+owlv2,kalibrasi,0.269,semua,Acc@1,40,21,0.525,Wilson,0.37497106853929735,0.6706477044981831
+owlv2,kalibrasi,0.269,semua,FAR,20,5,0.25,Wilson,0.11186005278940309,0.4687050099580636
+owlv2,kalibrasi,0.269,semua,mIoU,40,,0.49175803729442247,bootstrap,0.3492810439885813,0.6289714882754737
+owlv2,kalibrasi,0.269,semua,Center-hit,40,24,0.6,Wilson,0.44595619827393507,0.7365188938759863
+owlv2,kalibrasi,0.269,semua,Jam tepat,40,20,0.5,Wilson,0.35199278797099753,0.6480072120290025
+owlv2,kalibrasi,0.269,semua,Jam ±1,40,26,0.65,Wilson,0.4950559699353739,0.7786566682895086
+owlv2,kalibrasi,0.269,semua,Jam tepat | IoU >= 0.5,21,20,0.9523809523809523,Wilson,0.7733018341376452,0.9915442305280766
+owlv2,kalibrasi,0.269,semua,Jam ±1 | IoU >= 0.5,21,20,0.9523809523809523,Wilson,0.7733018341376452,0.9915442305280766
+owlv2,kalibrasi,0.269,tipe=nama_benda,Acc@1,12,8,0.6666666666666666,Wilson,0.3906175873976139,0.8618821601026385
+owlv2,kalibrasi,0.269,tipe=nama_benda,mIoU,12,,0.61027749885538,bootstrap,0.38798886899940205,0.8174322623917837
+owlv2,kalibrasi,0.269,tipe=nama_benda,Center-hit,12,10,0.8333333333333334,Wilson,0.5519636426153274,0.9530358523851776
+owlv2,kalibrasi,0.269,tipe=nama_benda,Jam tepat,12,7,0.5833333333333334,Wilson,0.3195073356553728,0.8067425380947535
+owlv2,kalibrasi,0.269,tipe=nama_benda,Jam ±1,12,8,0.6666666666666666,Wilson,0.3906175873976139,0.8618821601026385
+owlv2,kalibrasi,0.269,tipe=nama_benda,Jam tepat | IoU >= 0.5,8,7,0.875,Wilson,0.5291051942301386,0.9775830911367038
+owlv2,kalibrasi,0.269,tipe=nama_benda,Jam ±1 | IoU >= 0.5,8,7,0.875,Wilson,0.5291051942301386,0.9775830911367038
+owlv2,kalibrasi,0.269,tipe=atribut,Acc@1,16,11,0.6875,Wilson,0.4440393186673406,0.8583556494803894
+owlv2,kalibrasi,0.269,tipe=atribut,mIoU,16,,0.6613172512516794,bootstrap,0.44574017817490236,0.863255376908871
+owlv2,kalibrasi,0.269,tipe=atribut,Center-hit,16,12,0.75,Wilson,0.5050123107060135,0.8981809801576265
+owlv2,kalibrasi,0.269,tipe=atribut,Jam tepat,16,11,0.6875,Wilson,0.4440393186673406,0.8583556494803894
+owlv2,kalibrasi,0.269,tipe=atribut,Jam ±1,16,13,0.8125,Wilson,0.5699064013154177,0.9340852122641324
+owlv2,kalibrasi,0.269,tipe=atribut,Jam tepat | IoU >= 0.5,11,11,1.0,Wilson,0.7411599827511859,1.0
+owlv2,kalibrasi,0.269,tipe=atribut,Jam ±1 | IoU >= 0.5,11,11,1.0,Wilson,0.7411599827511859,1.0
+owlv2,kalibrasi,0.269,tipe=negatif,FAR,20,5,0.25,Wilson,0.11186005278940309,0.4687050099580636
+owlv2,kalibrasi,0.269,tipe=relasi,Acc@1,12,2,0.16666666666666666,Wilson,0.04696414761482223,0.44803635738467273
+owlv2,kalibrasi,0.269,tipe=relasi,mIoU,12,,0.1471596237904558,bootstrap,0.0,0.36141139318668486
+owlv2,kalibrasi,0.269,tipe=relasi,Center-hit,12,2,0.16666666666666666,Wilson,0.04696414761482223,0.44803635738467273
+owlv2,kalibrasi,0.269,tipe=relasi,Jam tepat,12,2,0.16666666666666666,Wilson,0.04696414761482223,0.44803635738467273
+owlv2,kalibrasi,0.269,tipe=relasi,Jam ±1,12,5,0.4166666666666667,Wilson,0.19325746190524654,0.6804926643446272
+owlv2,kalibrasi,0.269,tipe=relasi,Jam tepat | IoU >= 0.5,2,2,1.0,Wilson,0.34237195288961925,1.0
+owlv2,kalibrasi,0.269,tipe=relasi,Jam ±1 | IoU >= 0.5,2,2,1.0,Wilson,0.34237195288961925,1.0
+owlv2,kalibrasi,0.269,pencahayaan=redup,Acc@1,10,3,0.3,Wilson,0.10778928748621183,0.6032267800204347
+owlv2,kalibrasi,0.269,pencahayaan=redup,FAR,5,3,0.6,Wilson,0.23071993220883708,0.8823817688407467
+owlv2,kalibrasi,0.269,pencahayaan=redup,mIoU,10,,0.2820105240097376,bootstrap,0.0908221028412491,0.5541732600658859
+owlv2,kalibrasi,0.269,pencahayaan=redup,Center-hit,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+owlv2,kalibrasi,0.269,pencahayaan=redup,Jam tepat,10,3,0.3,Wilson,0.10778928748621183,0.6032267800204347
+owlv2,kalibrasi,0.269,pencahayaan=redup,Jam ±1,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+owlv2,kalibrasi,0.269,pencahayaan=redup,Jam tepat | IoU >= 0.5,3,3,1.0,Wilson,0.43849391955098227,1.0
+owlv2,kalibrasi,0.269,pencahayaan=redup,Jam ±1 | IoU >= 0.5,3,3,1.0,Wilson,0.43849391955098227,1.0
+owlv2,kalibrasi,0.269,pencahayaan=terang,Acc@1,20,11,0.55,Wilson,0.3420820083075997,0.7418049791429071
+owlv2,kalibrasi,0.269,pencahayaan=terang,FAR,10,0,0.0,Wilson,0.0,0.2775401687666165
+owlv2,kalibrasi,0.269,pencahayaan=terang,mIoU,20,,0.5076382201636358,bootstrap,0.3050363510684878,0.7032764651164982
+owlv2,kalibrasi,0.269,pencahayaan=terang,Center-hit,20,12,0.6,Wilson,0.3865779423152061,0.7811960325858074
+owlv2,kalibrasi,0.269,pencahayaan=terang,Jam tepat,20,10,0.5,Wilson,0.2992949144298199,0.7007050855701801
+owlv2,kalibrasi,0.269,pencahayaan=terang,Jam ±1,20,14,0.7,Wilson,0.4810232237710206,0.854524726031006
+owlv2,kalibrasi,0.269,pencahayaan=terang,Jam tepat | IoU >= 0.5,11,10,0.9090909090909091,Wilson,0.6226353745137962,0.9837682477371741
+owlv2,kalibrasi,0.269,pencahayaan=terang,Jam ±1 | IoU >= 0.5,11,10,0.9090909090909091,Wilson,0.6226353745137962,0.9837682477371741
+owlv2,kalibrasi,0.269,pencahayaan=kontras,Acc@1,10,7,0.7,Wilson,0.39677321997956516,0.892210712513788
+owlv2,kalibrasi,0.269,pencahayaan=kontras,FAR,5,2,0.4,Wilson,0.1176182311592533,0.769280067791163
+owlv2,kalibrasi,0.269,pencahayaan=kontras,mIoU,10,,0.6697451848406806,bootstrap,0.413989214258241,0.9104471883367605
+owlv2,kalibrasi,0.269,pencahayaan=kontras,Center-hit,10,8,0.8,Wilson,0.49015684672072335,0.9433190520193067
+owlv2,kalibrasi,0.269,pencahayaan=kontras,Jam tepat,10,7,0.7,Wilson,0.39677321997956516,0.892210712513788
+owlv2,kalibrasi,0.269,pencahayaan=kontras,Jam ±1,10,8,0.8,Wilson,0.49015684672072335,0.9433190520193067
+owlv2,kalibrasi,0.269,pencahayaan=kontras,Jam tepat | IoU >= 0.5,7,7,1.0,Wilson,0.6456611570247934,1.0
+owlv2,kalibrasi,0.269,pencahayaan=kontras,Jam ±1 | IoU >= 0.5,7,7,1.0,Wilson,0.6456611570247934,1.0
+owlv2,kalibrasi,0.269,video_id=kerja_redup_02,Acc@1,10,3,0.3,Wilson,0.10778928748621183,0.6032267800204347
+owlv2,kalibrasi,0.269,video_id=kerja_redup_02,FAR,5,3,0.6,Wilson,0.23071993220883708,0.8823817688407467
+owlv2,kalibrasi,0.269,video_id=kerja_redup_02,mIoU,10,,0.2820105240097376,bootstrap,0.0908221028412491,0.5541732600658859
+owlv2,kalibrasi,0.269,video_id=kerja_redup_02,Center-hit,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+owlv2,kalibrasi,0.269,video_id=kerja_redup_02,Jam tepat,10,3,0.3,Wilson,0.10778928748621183,0.6032267800204347
+owlv2,kalibrasi,0.269,video_id=kerja_redup_02,Jam ±1,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+owlv2,kalibrasi,0.269,video_id=kerja_redup_02,Jam tepat | IoU >= 0.5,3,3,1.0,Wilson,0.43849391955098227,1.0
+owlv2,kalibrasi,0.269,video_id=kerja_redup_02,Jam ±1 | IoU >= 0.5,3,3,1.0,Wilson,0.43849391955098227,1.0
+owlv2,kalibrasi,0.269,video_id=kerja_terang_03,Acc@1,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+owlv2,kalibrasi,0.269,video_id=kerja_terang_03,FAR,5,0,0.0,Wilson,0.0,0.43449149475208104
+owlv2,kalibrasi,0.269,video_id=kerja_terang_03,mIoU,10,,0.5696493211551571,bootstrap,0.28408136734251144,0.8543863932697959
+owlv2,kalibrasi,0.269,video_id=kerja_terang_03,Center-hit,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+owlv2,kalibrasi,0.269,video_id=kerja_terang_03,Jam tepat,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+owlv2,kalibrasi,0.269,video_id=kerja_terang_03,Jam ±1,10,9,0.9,Wilson,0.5958436145024278,0.9821242504842788
+owlv2,kalibrasi,0.269,video_id=kerja_terang_03,Jam tepat | IoU >= 0.5,6,6,1.0,Wilson,0.6096569663469354,0.9999999999999999
+owlv2,kalibrasi,0.269,video_id=kerja_terang_03,Jam ±1 | IoU >= 0.5,6,6,1.0,Wilson,0.6096569663469354,0.9999999999999999
+owlv2,kalibrasi,0.269,video_id=kerja_terang_05,Acc@1,10,5,0.5,Wilson,0.23658959361548731,0.7634104063845126
+owlv2,kalibrasi,0.269,video_id=kerja_terang_05,FAR,5,0,0.0,Wilson,0.0,0.43449149475208104
+owlv2,kalibrasi,0.269,video_id=kerja_terang_05,mIoU,10,,0.4456271191721145,bootstrap,0.18932063029554244,0.6983241377037916
+owlv2,kalibrasi,0.269,video_id=kerja_terang_05,Center-hit,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+owlv2,kalibrasi,0.269,video_id=kerja_terang_05,Jam tepat,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+owlv2,kalibrasi,0.269,video_id=kerja_terang_05,Jam ±1,10,5,0.5,Wilson,0.23658959361548731,0.7634104063845126
+owlv2,kalibrasi,0.269,video_id=kerja_terang_05,Jam tepat | IoU >= 0.5,5,4,0.8,Wilson,0.3755282641185388,0.9637768390302125
+owlv2,kalibrasi,0.269,video_id=kerja_terang_05,Jam ±1 | IoU >= 0.5,5,4,0.8,Wilson,0.3755282641185388,0.9637768390302125
+owlv2,kalibrasi,0.269,video_id=kerja_kontras_02,Acc@1,10,7,0.7,Wilson,0.39677321997956516,0.892210712513788
+owlv2,kalibrasi,0.269,video_id=kerja_kontras_02,FAR,5,2,0.4,Wilson,0.1176182311592533,0.769280067791163
+owlv2,kalibrasi,0.269,video_id=kerja_kontras_02,mIoU,10,,0.6697451848406806,bootstrap,0.413989214258241,0.9104471883367605
+owlv2,kalibrasi,0.269,video_id=kerja_kontras_02,Center-hit,10,8,0.8,Wilson,0.49015684672072335,0.9433190520193067
+owlv2,kalibrasi,0.269,video_id=kerja_kontras_02,Jam tepat,10,7,0.7,Wilson,0.39677321997956516,0.892210712513788
+owlv2,kalibrasi,0.269,video_id=kerja_kontras_02,Jam ±1,10,8,0.8,Wilson,0.49015684672072335,0.9433190520193067
+owlv2,kalibrasi,0.269,video_id=kerja_kontras_02,Jam tepat | IoU >= 0.5,7,7,1.0,Wilson,0.6456611570247934,1.0
+owlv2,kalibrasi,0.269,video_id=kerja_kontras_02,Jam ±1 | IoU >= 0.5,7,7,1.0,Wilson,0.6456611570247934,1.0
+owlv2,kalibrasi,0.269,kepadatan=sedang,Acc@1,20,9,0.45,Wilson,0.25819502085709295,0.6579179916924003
+owlv2,kalibrasi,0.269,kepadatan=sedang,FAR,10,3,0.3,Wilson,0.10778928748621183,0.6032267800204347
+owlv2,kalibrasi,0.269,kepadatan=sedang,mIoU,20,,0.4258299225824474,bootstrap,0.23216707289867272,0.6181762511611966
+owlv2,kalibrasi,0.269,kepadatan=sedang,Center-hit,20,10,0.5,Wilson,0.2992949144298199,0.7007050855701801
+owlv2,kalibrasi,0.269,kepadatan=sedang,Jam tepat,20,9,0.45,Wilson,0.25819502085709295,0.6579179916924003
+owlv2,kalibrasi,0.269,kepadatan=sedang,Jam ±1,20,13,0.65,Wilson,0.43285051021946463,0.8188104521320554
+owlv2,kalibrasi,0.269,kepadatan=sedang,Jam tepat | IoU >= 0.5,9,9,1.0,Wilson,0.7008472464490407,1.0
+owlv2,kalibrasi,0.269,kepadatan=sedang,Jam ±1 | IoU >= 0.5,9,9,1.0,Wilson,0.7008472464490407,1.0
+owlv2,kalibrasi,0.269,kepadatan=padat,Acc@1,20,12,0.6,Wilson,0.3865779423152061,0.7811960325858074
+owlv2,kalibrasi,0.269,kepadatan=padat,FAR,10,2,0.2,Wilson,0.05668094798069326,0.5098431532792767
+owlv2,kalibrasi,0.269,kepadatan=padat,mIoU,20,,0.5576861520063975,bootstrap,0.3749950734596084,0.7373203058587909
+owlv2,kalibrasi,0.269,kepadatan=padat,Center-hit,20,14,0.7,Wilson,0.4810232237710206,0.854524726031006
+owlv2,kalibrasi,0.269,kepadatan=padat,Jam tepat,20,11,0.55,Wilson,0.3420820083075997,0.7418049791429071
+owlv2,kalibrasi,0.269,kepadatan=padat,Jam ±1,20,13,0.65,Wilson,0.43285051021946463,0.8188104521320554
+owlv2,kalibrasi,0.269,kepadatan=padat,Jam tepat | IoU >= 0.5,12,11,0.9166666666666666,Wilson,0.6461140782014047,0.9851352905492264
+owlv2,kalibrasi,0.269,kepadatan=padat,Jam ±1 | IoU >= 0.5,12,11,0.9166666666666666,Wilson,0.6461140782014047,0.9851352905492264
+gdino,baseline,0.25,semua,Acc@1,40,22,0.55,Wilson,0.39828829888440775,0.6929492471905531
+gdino,baseline,0.25,semua,FAR,20,17,0.85,Wilson,0.6395767041130426,0.9476322080405041
+gdino,baseline,0.25,semua,mIoU,40,,0.5065367978751719,bootstrap,0.36302010112394045,0.6523723623871831
+gdino,baseline,0.25,semua,Center-hit,40,23,0.575,Wilson,0.42194800436059987,0.7149083147518411
+gdino,baseline,0.25,semua,Jam tepat,40,23,0.575,Wilson,0.42194800436059987,0.7149083147518411
+gdino,baseline,0.25,semua,Jam ±1,40,26,0.65,Wilson,0.4950559699353739,0.7786566682895086
+gdino,baseline,0.25,semua,Jam tepat | IoU >= 0.5,22,21,0.9545454545454546,Wilson,0.7820151050048196,0.9919307806988522
+gdino,baseline,0.25,semua,Jam ±1 | IoU >= 0.5,22,22,1.0,Wilson,0.8513404742740388,1.0
+gdino,baseline,0.25,tipe=nama_benda,Acc@1,12,7,0.5833333333333334,Wilson,0.3195073356553728,0.8067425380947535
+gdino,baseline,0.25,tipe=nama_benda,mIoU,12,,0.5681728725931852,bootstrap,0.32177624536267196,0.7934734276512222
+gdino,baseline,0.25,tipe=nama_benda,Center-hit,12,8,0.6666666666666666,Wilson,0.3906175873976139,0.8618821601026385
+gdino,baseline,0.25,tipe=nama_benda,Jam tepat,12,8,0.6666666666666666,Wilson,0.3906175873976139,0.8618821601026385
+gdino,baseline,0.25,tipe=nama_benda,Jam ±1,12,8,0.6666666666666666,Wilson,0.3906175873976139,0.8618821601026385
+gdino,baseline,0.25,tipe=nama_benda,Jam tepat | IoU >= 0.5,7,7,1.0,Wilson,0.6456611570247934,1.0
+gdino,baseline,0.25,tipe=nama_benda,Jam ±1 | IoU >= 0.5,7,7,1.0,Wilson,0.6456611570247934,1.0
+gdino,baseline,0.25,tipe=atribut,Acc@1,16,10,0.625,Wilson,0.3864064709793481,0.815190174452472
+gdino,baseline,0.25,tipe=atribut,mIoU,16,,0.5708849683736206,bootstrap,0.34440998750152785,0.7922775322042285
+gdino,baseline,0.25,tipe=atribut,Center-hit,16,10,0.625,Wilson,0.3864064709793481,0.815190174452472
+gdino,baseline,0.25,tipe=atribut,Jam tepat,16,10,0.625,Wilson,0.3864064709793481,0.815190174452472
+gdino,baseline,0.25,tipe=atribut,Jam ±1,16,11,0.6875,Wilson,0.4440393186673406,0.8583556494803894
+gdino,baseline,0.25,tipe=atribut,Jam tepat | IoU >= 0.5,10,10,1.0,Wilson,0.7224598312333834,1.0
+gdino,baseline,0.25,tipe=atribut,Jam ±1 | IoU >= 0.5,10,10,1.0,Wilson,0.7224598312333834,1.0
+gdino,baseline,0.25,tipe=negatif,FAR,20,17,0.85,Wilson,0.6395767041130426,0.9476322080405041
+gdino,baseline,0.25,tipe=relasi,Acc@1,12,5,0.4166666666666667,Wilson,0.19325746190524654,0.6804926643446272
+gdino,baseline,0.25,tipe=relasi,mIoU,12,,0.3591031624925605,bootstrap,0.13118084024151946,0.5843531752967744
+gdino,baseline,0.25,tipe=relasi,Center-hit,12,5,0.4166666666666667,Wilson,0.19325746190524654,0.6804926643446272
+gdino,baseline,0.25,tipe=relasi,Jam tepat,12,5,0.4166666666666667,Wilson,0.19325746190524654,0.6804926643446272
+gdino,baseline,0.25,tipe=relasi,Jam ±1,12,7,0.5833333333333334,Wilson,0.3195073356553728,0.8067425380947535
+gdino,baseline,0.25,tipe=relasi,Jam tepat | IoU >= 0.5,5,4,0.8,Wilson,0.3755282641185388,0.9637768390302125
+gdino,baseline,0.25,tipe=relasi,Jam ±1 | IoU >= 0.5,5,5,1.0,Wilson,0.5655085052479191,1.0
+gdino,baseline,0.25,pencahayaan=redup,Acc@1,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+gdino,baseline,0.25,pencahayaan=redup,FAR,5,4,0.8,Wilson,0.3755282641185388,0.9637768390302125
+gdino,baseline,0.25,pencahayaan=redup,mIoU,10,,0.35839030153001755,bootstrap,0.0896579135442204,0.6300876320542093
+gdino,baseline,0.25,pencahayaan=redup,Center-hit,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+gdino,baseline,0.25,pencahayaan=redup,Jam tepat,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+gdino,baseline,0.25,pencahayaan=redup,Jam ±1,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+gdino,baseline,0.25,pencahayaan=redup,Jam tepat | IoU >= 0.5,4,4,1.0,Wilson,0.5100999795960008,1.0
+gdino,baseline,0.25,pencahayaan=redup,Jam ±1 | IoU >= 0.5,4,4,1.0,Wilson,0.5100999795960008,1.0
+gdino,baseline,0.25,pencahayaan=terang,Acc@1,20,13,0.65,Wilson,0.43285051021946463,0.8188104521320554
+gdino,baseline,0.25,pencahayaan=terang,FAR,10,8,0.8,Wilson,0.49015684672072335,0.9433190520193067
+gdino,baseline,0.25,pencahayaan=terang,mIoU,20,,0.6072230848422611,bootstrap,0.4109474335758934,0.7792741933583545
+gdino,baseline,0.25,pencahayaan=terang,Center-hit,20,14,0.7,Wilson,0.4810232237710206,0.854524726031006
+gdino,baseline,0.25,pencahayaan=terang,Jam tepat,20,13,0.65,Wilson,0.43285051021946463,0.8188104521320554
+gdino,baseline,0.25,pencahayaan=terang,Jam ±1,20,14,0.7,Wilson,0.4810232237710206,0.854524726031006
+gdino,baseline,0.25,pencahayaan=terang,Jam tepat | IoU >= 0.5,13,12,0.9230769230769231,Wilson,0.6668546607175265,0.9862899336203037
+gdino,baseline,0.25,pencahayaan=terang,Jam ±1 | IoU >= 0.5,13,13,1.0,Wilson,0.7718981569447083,1.0
+gdino,baseline,0.25,pencahayaan=kontras,Acc@1,10,5,0.5,Wilson,0.23658959361548731,0.7634104063845126
+gdino,baseline,0.25,pencahayaan=kontras,FAR,5,5,1.0,Wilson,0.5655085052479191,1.0
+gdino,baseline,0.25,pencahayaan=kontras,mIoU,10,,0.4533107202861479,bootstrap,0.17632064475531437,0.7356986181736536
+gdino,baseline,0.25,pencahayaan=kontras,Center-hit,10,5,0.5,Wilson,0.23658959361548731,0.7634104063845126
+gdino,baseline,0.25,pencahayaan=kontras,Jam tepat,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+gdino,baseline,0.25,pencahayaan=kontras,Jam ±1,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+gdino,baseline,0.25,pencahayaan=kontras,Jam tepat | IoU >= 0.5,5,5,1.0,Wilson,0.5655085052479191,1.0
+gdino,baseline,0.25,pencahayaan=kontras,Jam ±1 | IoU >= 0.5,5,5,1.0,Wilson,0.5655085052479191,1.0
+gdino,baseline,0.25,video_id=kerja_redup_02,Acc@1,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+gdino,baseline,0.25,video_id=kerja_redup_02,FAR,5,4,0.8,Wilson,0.3755282641185388,0.9637768390302125
+gdino,baseline,0.25,video_id=kerja_redup_02,mIoU,10,,0.35839030153001755,bootstrap,0.0896579135442204,0.6300876320542093
+gdino,baseline,0.25,video_id=kerja_redup_02,Center-hit,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+gdino,baseline,0.25,video_id=kerja_redup_02,Jam tepat,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+gdino,baseline,0.25,video_id=kerja_redup_02,Jam ±1,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+gdino,baseline,0.25,video_id=kerja_redup_02,Jam tepat | IoU >= 0.5,4,4,1.0,Wilson,0.5100999795960008,1.0
+gdino,baseline,0.25,video_id=kerja_redup_02,Jam ±1 | IoU >= 0.5,4,4,1.0,Wilson,0.5100999795960008,1.0
+gdino,baseline,0.25,video_id=kerja_terang_03,Acc@1,10,8,0.8,Wilson,0.49015684672072335,0.9433190520193067
+gdino,baseline,0.25,video_id=kerja_terang_03,FAR,5,3,0.6,Wilson,0.23071993220883708,0.8823817688407467
+gdino,baseline,0.25,video_id=kerja_terang_03,mIoU,10,,0.7435312923736535,bootstrap,0.4679488909658816,0.9343082471771232
+gdino,baseline,0.25,video_id=kerja_terang_03,Center-hit,10,8,0.8,Wilson,0.49015684672072335,0.9433190520193067
+gdino,baseline,0.25,video_id=kerja_terang_03,Jam tepat,10,8,0.8,Wilson,0.49015684672072335,0.9433190520193067
+gdino,baseline,0.25,video_id=kerja_terang_03,Jam ±1,10,8,0.8,Wilson,0.49015684672072335,0.9433190520193067
+gdino,baseline,0.25,video_id=kerja_terang_03,Jam tepat | IoU >= 0.5,8,8,1.0,Wilson,0.6755843804891231,1.0
+gdino,baseline,0.25,video_id=kerja_terang_03,Jam ±1 | IoU >= 0.5,8,8,1.0,Wilson,0.6755843804891231,1.0
+gdino,baseline,0.25,video_id=kerja_terang_05,Acc@1,10,5,0.5,Wilson,0.23658959361548731,0.7634104063845126
+gdino,baseline,0.25,video_id=kerja_terang_05,FAR,5,5,1.0,Wilson,0.5655085052479191,1.0
+gdino,baseline,0.25,video_id=kerja_terang_05,mIoU,10,,0.47091487731086873,bootstrap,0.2038183054569107,0.7332616739260199
+gdino,baseline,0.25,video_id=kerja_terang_05,Center-hit,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+gdino,baseline,0.25,video_id=kerja_terang_05,Jam tepat,10,5,0.5,Wilson,0.23658959361548731,0.7634104063845126
+gdino,baseline,0.25,video_id=kerja_terang_05,Jam ±1,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+gdino,baseline,0.25,video_id=kerja_terang_05,Jam tepat | IoU >= 0.5,5,4,0.8,Wilson,0.3755282641185388,0.9637768390302125
+gdino,baseline,0.25,video_id=kerja_terang_05,Jam ±1 | IoU >= 0.5,5,5,1.0,Wilson,0.5655085052479191,1.0
+gdino,baseline,0.25,video_id=kerja_kontras_02,Acc@1,10,5,0.5,Wilson,0.23658959361548731,0.7634104063845126
+gdino,baseline,0.25,video_id=kerja_kontras_02,FAR,5,5,1.0,Wilson,0.5655085052479191,1.0
+gdino,baseline,0.25,video_id=kerja_kontras_02,mIoU,10,,0.4533107202861479,bootstrap,0.17632064475531437,0.7356986181736536
+gdino,baseline,0.25,video_id=kerja_kontras_02,Center-hit,10,5,0.5,Wilson,0.23658959361548731,0.7634104063845126
+gdino,baseline,0.25,video_id=kerja_kontras_02,Jam tepat,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+gdino,baseline,0.25,video_id=kerja_kontras_02,Jam ±1,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+gdino,baseline,0.25,video_id=kerja_kontras_02,Jam tepat | IoU >= 0.5,5,5,1.0,Wilson,0.5655085052479191,1.0
+gdino,baseline,0.25,video_id=kerja_kontras_02,Jam ±1 | IoU >= 0.5,5,5,1.0,Wilson,0.5655085052479191,1.0
+gdino,baseline,0.25,kepadatan=sedang,Acc@1,20,12,0.6,Wilson,0.3865779423152061,0.7811960325858074
+gdino,baseline,0.25,kepadatan=sedang,FAR,10,7,0.7,Wilson,0.39677321997956516,0.892210712513788
+gdino,baseline,0.25,kepadatan=sedang,mIoU,20,,0.5509607969518355,bootstrap,0.3301466582386212,0.7472107813287595
+gdino,baseline,0.25,kepadatan=sedang,Center-hit,20,12,0.6,Wilson,0.3865779423152061,0.7811960325858074
+gdino,baseline,0.25,kepadatan=sedang,Jam tepat,20,12,0.6,Wilson,0.3865779423152061,0.7811960325858074
+gdino,baseline,0.25,kepadatan=sedang,Jam ±1,20,14,0.7,Wilson,0.4810232237710206,0.854524726031006
+gdino,baseline,0.25,kepadatan=sedang,Jam tepat | IoU >= 0.5,12,12,1.0,Wilson,0.7574992425007574,1.0
+gdino,baseline,0.25,kepadatan=sedang,Jam ±1 | IoU >= 0.5,12,12,1.0,Wilson,0.7574992425007574,1.0
+gdino,baseline,0.25,kepadatan=padat,Acc@1,20,10,0.5,Wilson,0.2992949144298199,0.7007050855701801
+gdino,baseline,0.25,kepadatan=padat,FAR,10,10,1.0,Wilson,0.7224598312333834,1.0
+gdino,baseline,0.25,kepadatan=padat,mIoU,20,,0.46211279879850825,bootstrap,0.2671163541725403,0.6482523668317425
+gdino,baseline,0.25,kepadatan=padat,Center-hit,20,11,0.55,Wilson,0.3420820083075997,0.7418049791429071
+gdino,baseline,0.25,kepadatan=padat,Jam tepat,20,11,0.55,Wilson,0.3420820083075997,0.7418049791429071
+gdino,baseline,0.25,kepadatan=padat,Jam ±1,20,12,0.6,Wilson,0.3865779423152061,0.7811960325858074
+gdino,baseline,0.25,kepadatan=padat,Jam tepat | IoU >= 0.5,10,9,0.9,Wilson,0.5958436145024278,0.9821242504842788
+gdino,baseline,0.25,kepadatan=padat,Jam ±1 | IoU >= 0.5,10,10,1.0,Wilson,0.7224598312333834,1.0
+gdino,kalibrasi,0.373,semua,Acc@1,40,20,0.5,Wilson,0.35199278797099753,0.6480072120290025
+gdino,kalibrasi,0.373,semua,FAR,20,13,0.65,Wilson,0.43285051021946463,0.8188104521320554
+gdino,kalibrasi,0.373,semua,mIoU,40,,0.4650521420748393,bootstrap,0.3205030306623217,0.6163288386183469
+gdino,kalibrasi,0.373,semua,Center-hit,40,21,0.525,Wilson,0.37497106853929735,0.6706477044981831
+gdino,kalibrasi,0.373,semua,Jam tepat,40,22,0.55,Wilson,0.39828829888440775,0.6929492471905531
+gdino,kalibrasi,0.373,semua,Jam ±1,40,24,0.6,Wilson,0.44595619827393507,0.7365188938759863
+gdino,kalibrasi,0.373,semua,Jam tepat | IoU >= 0.5,20,20,1.0,Wilson,0.8388698745050668,0.9999999999999999
+gdino,kalibrasi,0.373,semua,Jam ±1 | IoU >= 0.5,20,20,1.0,Wilson,0.8388698745050668,0.9999999999999999
+gdino,kalibrasi,0.373,tipe=nama_benda,Acc@1,12,7,0.5833333333333334,Wilson,0.3195073356553728,0.8067425380947535
+gdino,kalibrasi,0.373,tipe=nama_benda,mIoU,12,,0.5681728725931852,bootstrap,0.32177624536267196,0.7934734276512222
+gdino,kalibrasi,0.373,tipe=nama_benda,Center-hit,12,8,0.6666666666666666,Wilson,0.3906175873976139,0.8618821601026385
+gdino,kalibrasi,0.373,tipe=nama_benda,Jam tepat,12,8,0.6666666666666666,Wilson,0.3906175873976139,0.8618821601026385
+gdino,kalibrasi,0.373,tipe=nama_benda,Jam ±1,12,8,0.6666666666666666,Wilson,0.3906175873976139,0.8618821601026385
+gdino,kalibrasi,0.373,tipe=nama_benda,Jam tepat | IoU >= 0.5,7,7,1.0,Wilson,0.6456611570247934,1.0
+gdino,kalibrasi,0.373,tipe=nama_benda,Jam ±1 | IoU >= 0.5,7,7,1.0,Wilson,0.6456611570247934,1.0
+gdino,kalibrasi,0.373,tipe=atribut,Acc@1,16,10,0.625,Wilson,0.3864064709793481,0.815190174452472
+gdino,kalibrasi,0.373,tipe=atribut,mIoU,16,,0.5708849683736206,bootstrap,0.34440998750152785,0.7922775322042285
+gdino,kalibrasi,0.373,tipe=atribut,Center-hit,16,10,0.625,Wilson,0.3864064709793481,0.815190174452472
+gdino,kalibrasi,0.373,tipe=atribut,Jam tepat,16,10,0.625,Wilson,0.3864064709793481,0.815190174452472
+gdino,kalibrasi,0.373,tipe=atribut,Jam ±1,16,11,0.6875,Wilson,0.4440393186673406,0.8583556494803894
+gdino,kalibrasi,0.373,tipe=atribut,Jam tepat | IoU >= 0.5,10,10,1.0,Wilson,0.7224598312333834,1.0
+gdino,kalibrasi,0.373,tipe=atribut,Jam ±1 | IoU >= 0.5,10,10,1.0,Wilson,0.7224598312333834,1.0
+gdino,kalibrasi,0.373,tipe=negatif,FAR,20,13,0.65,Wilson,0.43285051021946463,0.8188104521320554
+gdino,kalibrasi,0.373,tipe=relasi,Acc@1,12,3,0.25,Wilson,0.08894003962896138,0.53231033912066
+gdino,kalibrasi,0.373,tipe=relasi,mIoU,12,,0.2208209764914519,bootstrap,0.0,0.4405445092342526
+gdino,kalibrasi,0.373,tipe=relasi,Center-hit,12,3,0.25,Wilson,0.08894003962896138,0.53231033912066
+gdino,kalibrasi,0.373,tipe=relasi,Jam tepat,12,4,0.3333333333333333,Wilson,0.13811783989736134,0.609382412602386
+gdino,kalibrasi,0.373,tipe=relasi,Jam ±1,12,5,0.4166666666666667,Wilson,0.19325746190524654,0.6804926643446272
+gdino,kalibrasi,0.373,tipe=relasi,Jam tepat | IoU >= 0.5,3,3,1.0,Wilson,0.43849391955098227,1.0
+gdino,kalibrasi,0.373,tipe=relasi,Jam ±1 | IoU >= 0.5,3,3,1.0,Wilson,0.43849391955098227,1.0
+gdino,kalibrasi,0.373,pencahayaan=redup,Acc@1,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+gdino,kalibrasi,0.373,pencahayaan=redup,FAR,5,3,0.6,Wilson,0.23071993220883708,0.8823817688407467
+gdino,kalibrasi,0.373,pencahayaan=redup,mIoU,10,,0.35839030153001755,bootstrap,0.0896579135442204,0.6300876320542093
+gdino,kalibrasi,0.373,pencahayaan=redup,Center-hit,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+gdino,kalibrasi,0.373,pencahayaan=redup,Jam tepat,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+gdino,kalibrasi,0.373,pencahayaan=redup,Jam ±1,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+gdino,kalibrasi,0.373,pencahayaan=redup,Jam tepat | IoU >= 0.5,4,4,1.0,Wilson,0.5100999795960008,1.0
+gdino,kalibrasi,0.373,pencahayaan=redup,Jam ±1 | IoU >= 0.5,4,4,1.0,Wilson,0.5100999795960008,1.0
+gdino,kalibrasi,0.373,pencahayaan=terang,Acc@1,20,11,0.55,Wilson,0.3420820083075997,0.7418049791429071
+gdino,kalibrasi,0.373,pencahayaan=terang,FAR,10,5,0.5,Wilson,0.23658959361548731,0.7634104063845126
+gdino,kalibrasi,0.373,pencahayaan=terang,mIoU,20,,0.5242537732415959,bootstrap,0.3175671213460491,0.7053205731725265
+gdino,kalibrasi,0.373,pencahayaan=terang,Center-hit,20,12,0.6,Wilson,0.3865779423152061,0.7811960325858074
+gdino,kalibrasi,0.373,pencahayaan=terang,Jam tepat,20,12,0.6,Wilson,0.3865779423152061,0.7811960325858074
+gdino,kalibrasi,0.373,pencahayaan=terang,Jam ±1,20,12,0.6,Wilson,0.3865779423152061,0.7811960325858074
+gdino,kalibrasi,0.373,pencahayaan=terang,Jam tepat | IoU >= 0.5,11,11,1.0,Wilson,0.7411599827511859,1.0
+gdino,kalibrasi,0.373,pencahayaan=terang,Jam ±1 | IoU >= 0.5,11,11,1.0,Wilson,0.7411599827511859,1.0
+gdino,kalibrasi,0.373,pencahayaan=kontras,Acc@1,10,5,0.5,Wilson,0.23658959361548731,0.7634104063845126
+gdino,kalibrasi,0.373,pencahayaan=kontras,FAR,5,5,1.0,Wilson,0.5655085052479191,1.0
+gdino,kalibrasi,0.373,pencahayaan=kontras,mIoU,10,,0.4533107202861479,bootstrap,0.17632064475531437,0.7356986181736536
+gdino,kalibrasi,0.373,pencahayaan=kontras,Center-hit,10,5,0.5,Wilson,0.23658959361548731,0.7634104063845126
+gdino,kalibrasi,0.373,pencahayaan=kontras,Jam tepat,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+gdino,kalibrasi,0.373,pencahayaan=kontras,Jam ±1,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+gdino,kalibrasi,0.373,pencahayaan=kontras,Jam tepat | IoU >= 0.5,5,5,1.0,Wilson,0.5655085052479191,1.0
+gdino,kalibrasi,0.373,pencahayaan=kontras,Jam ±1 | IoU >= 0.5,5,5,1.0,Wilson,0.5655085052479191,1.0
+gdino,kalibrasi,0.373,video_id=kerja_redup_02,Acc@1,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+gdino,kalibrasi,0.373,video_id=kerja_redup_02,FAR,5,3,0.6,Wilson,0.23071993220883708,0.8823817688407467
+gdino,kalibrasi,0.373,video_id=kerja_redup_02,mIoU,10,,0.35839030153001755,bootstrap,0.0896579135442204,0.6300876320542093
+gdino,kalibrasi,0.373,video_id=kerja_redup_02,Center-hit,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+gdino,kalibrasi,0.373,video_id=kerja_redup_02,Jam tepat,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+gdino,kalibrasi,0.373,video_id=kerja_redup_02,Jam ±1,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+gdino,kalibrasi,0.373,video_id=kerja_redup_02,Jam tepat | IoU >= 0.5,4,4,1.0,Wilson,0.5100999795960008,1.0
+gdino,kalibrasi,0.373,video_id=kerja_redup_02,Jam ±1 | IoU >= 0.5,4,4,1.0,Wilson,0.5100999795960008,1.0
+gdino,kalibrasi,0.373,video_id=kerja_terang_03,Acc@1,10,7,0.7,Wilson,0.39677321997956516,0.892210712513788
+gdino,kalibrasi,0.373,video_id=kerja_terang_03,FAR,5,3,0.6,Wilson,0.23071993220883708,0.8823817688407467
+gdino,kalibrasi,0.373,video_id=kerja_terang_03,mIoU,10,,0.6533808551507571,bootstrap,0.369816328601596,0.91905092341873
+gdino,kalibrasi,0.373,video_id=kerja_terang_03,Center-hit,10,7,0.7,Wilson,0.39677321997956516,0.892210712513788
+gdino,kalibrasi,0.373,video_id=kerja_terang_03,Jam tepat,10,7,0.7,Wilson,0.39677321997956516,0.892210712513788
+gdino,kalibrasi,0.373,video_id=kerja_terang_03,Jam ±1,10,7,0.7,Wilson,0.39677321997956516,0.892210712513788
+gdino,kalibrasi,0.373,video_id=kerja_terang_03,Jam tepat | IoU >= 0.5,7,7,1.0,Wilson,0.6456611570247934,1.0
+gdino,kalibrasi,0.373,video_id=kerja_terang_03,Jam ±1 | IoU >= 0.5,7,7,1.0,Wilson,0.6456611570247934,1.0
+gdino,kalibrasi,0.373,video_id=kerja_terang_05,Acc@1,10,4,0.4,Wilson,0.16817758120350967,0.6873304525498135
+gdino,kalibrasi,0.373,video_id=kerja_terang_05,FAR,5,2,0.4,Wilson,0.1176182311592533,0.769280067791163
+gdino,kalibrasi,0.373,video_id=kerja_terang_05,mIoU,10,,0.3951266913324347,bootstrap,0.12218948314552128,0.6678579237427609
+gdino,kalibrasi,0.373,video_id=kerja_terang_05,Center-hit,10,5,0.5,Wilson,0.23658959361548731,0.7634104063845126
+gdino,kalibrasi,0.373,video_id=kerja_terang_05,Jam tepat,10,5,0.5,Wilson,0.23658959361548731,0.7634104063845126
+gdino,kalibrasi,0.373,video_id=kerja_terang_05,Jam ±1,10,5,0.5,Wilson,0.23658959361548731,0.7634104063845126
+gdino,kalibrasi,0.373,video_id=kerja_terang_05,Jam tepat | IoU >= 0.5,4,4,1.0,Wilson,0.5100999795960008,1.0
+gdino,kalibrasi,0.373,video_id=kerja_terang_05,Jam ±1 | IoU >= 0.5,4,4,1.0,Wilson,0.5100999795960008,1.0
+gdino,kalibrasi,0.373,video_id=kerja_kontras_02,Acc@1,10,5,0.5,Wilson,0.23658959361548731,0.7634104063845126
+gdino,kalibrasi,0.373,video_id=kerja_kontras_02,FAR,5,5,1.0,Wilson,0.5655085052479191,1.0
+gdino,kalibrasi,0.373,video_id=kerja_kontras_02,mIoU,10,,0.4533107202861479,bootstrap,0.17632064475531437,0.7356986181736536
+gdino,kalibrasi,0.373,video_id=kerja_kontras_02,Center-hit,10,5,0.5,Wilson,0.23658959361548731,0.7634104063845126
+gdino,kalibrasi,0.373,video_id=kerja_kontras_02,Jam tepat,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+gdino,kalibrasi,0.373,video_id=kerja_kontras_02,Jam ±1,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+gdino,kalibrasi,0.373,video_id=kerja_kontras_02,Jam tepat | IoU >= 0.5,5,5,1.0,Wilson,0.5655085052479191,1.0
+gdino,kalibrasi,0.373,video_id=kerja_kontras_02,Jam ±1 | IoU >= 0.5,5,5,1.0,Wilson,0.5655085052479191,1.0
+gdino,kalibrasi,0.373,kepadatan=sedang,Acc@1,20,11,0.55,Wilson,0.3420820083075997,0.7418049791429071
+gdino,kalibrasi,0.373,kepadatan=sedang,FAR,10,6,0.6,Wilson,0.3126695474501864,0.8318224187964902
+gdino,kalibrasi,0.373,kepadatan=sedang,mIoU,20,,0.5058855783403873,bootstrap,0.27602641609175216,0.7040485217534634
+gdino,kalibrasi,0.373,kepadatan=sedang,Center-hit,20,11,0.55,Wilson,0.3420820083075997,0.7418049791429071
+gdino,kalibrasi,0.373,kepadatan=sedang,Jam tepat,20,11,0.55,Wilson,0.3420820083075997,0.7418049791429071
+gdino,kalibrasi,0.373,kepadatan=sedang,Jam ±1,20,13,0.65,Wilson,0.43285051021946463,0.8188104521320554
+gdino,kalibrasi,0.373,kepadatan=sedang,Jam tepat | IoU >= 0.5,11,11,1.0,Wilson,0.7411599827511859,1.0
+gdino,kalibrasi,0.373,kepadatan=sedang,Jam ±1 | IoU >= 0.5,11,11,1.0,Wilson,0.7411599827511859,1.0
+gdino,kalibrasi,0.373,kepadatan=padat,Acc@1,20,9,0.45,Wilson,0.25819502085709295,0.6579179916924003
+gdino,kalibrasi,0.373,kepadatan=padat,FAR,10,7,0.7,Wilson,0.39677321997956516,0.892210712513788
+gdino,kalibrasi,0.373,kepadatan=padat,mIoU,20,,0.42421870580929133,bootstrap,0.2303210325015191,0.6214625330322763
+gdino,kalibrasi,0.373,kepadatan=padat,Center-hit,20,10,0.5,Wilson,0.2992949144298199,0.7007050855701801
+gdino,kalibrasi,0.373,kepadatan=padat,Jam tepat,20,11,0.55,Wilson,0.3420820083075997,0.7418049791429071
+gdino,kalibrasi,0.373,kepadatan=padat,Jam ±1,20,11,0.55,Wilson,0.3420820083075997,0.7418049791429071
+gdino,kalibrasi,0.373,kepadatan=padat,Jam tepat | IoU >= 0.5,9,9,1.0,Wilson,0.7008472464490407,1.0
+gdino,kalibrasi,0.373,kepadatan=padat,Jam ±1 | IoU >= 0.5,9,9,1.0,Wilson,0.7008472464490407,1.0
