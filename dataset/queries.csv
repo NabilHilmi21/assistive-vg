@@ -1,46 +1,61 @@
 query_id,image,split,tipe,teks_id,teks_en_gold,annotation_id,bbox_gt,catatan
-val_kerja_redup_02_01_nama_benda,kerja_redup_02_01.jpg,validation,nama_benda,dompet,wallet,1,"162,289,272,215",Draf validasi.
-val_kerja_redup_02_01_atribut,kerja_redup_02_01.jpg,validation,atribut,botol parfum biru,blue perfume bottle,4,"629,45,109,243",Draf validasi; Pengecoh: botol_parfum_bening.
-val_kerja_redup_02_01_negatif,kerja_redup_02_01.jpg,validation,negatif,pulpen merah,red pen,,,Draf validasi; Negatif sulit; kategori ada tetapi atribut merah tidak ada.
-val_kerja_redup_02_02_atribut,kerja_redup_02_02.jpg,validation,atribut,pulpen hitam,black pen,13,"216,406,280,137",Draf validasi; Pengecoh: pulpen_biru.
-val_kerja_redup_02_02_relasi,kerja_redup_02_02.jpg,validation,relasi,pulpen di kiri kunci,pen to the left of the keys,13,"216,406,280,137",Draf validasi; Acuan kunci; pulpen biru berada di kanan acuan.
-val_kerja_redup_02_02_negatif,kerja_redup_02_02.jpg,validation,negatif,gunting,scissors,,,Draf validasi; Benda tidak ada pada gambar.
-val_kerja_redup_02_03_nama_benda,kerja_redup_02_03.jpg,validation,nama_benda,jam tangan,wristwatch,17,"506,266,180,138",Draf validasi.
-val_kerja_redup_02_03_relasi,kerja_redup_02_03.jpg,validation,relasi,pulpen di kiri jam tangan,pen to the left of the wristwatch,20,"355,396,220,202",Draf validasi; Pulpen biru berada di kanan acuan.
-val_kerja_redup_02_03_negatif,kerja_redup_02_03.jpg,validation,negatif,botol parfum merah,red perfume bottle,,,Draf validasi; Negatif sulit; kategori ada tetapi atribut merah tidak ada.
-val_kerja_redup_02_04_atribut,kerja_redup_02_04.jpg,validation,atribut,botol parfum bening,clear perfume bottle,26,"705,130,93,152",Draf validasi; Pengecoh: botol_parfum_biru.
-val_kerja_redup_02_04_relasi,kerja_redup_02_04.jpg,validation,relasi,pulpen di kanan jam tangan,pen to the right of the wristwatch,28,"680,379,202,189",Draf validasi; Pulpen hitam berada di kiri acuan.
-val_kerja_redup_02_04_negatif,kerja_redup_02_04.jpg,validation,negatif,pulpen merah,red pen,,,Draf validasi; Negatif sulit; kategori ada tetapi atribut merah tidak ada.
-val_kerja_redup_02_05_nama_benda,kerja_redup_02_05.jpg,validation,nama_benda,kunci,keys,30,"331,260,275,153",Draf validasi.
-val_kerja_redup_02_05_atribut,kerja_redup_02_05.jpg,validation,atribut,pulpen biru,blue pen,35,"772,372,259,132",Draf validasi; Pengecoh: pulpen_hitam.
-val_kerja_redup_02_05_negatif,kerja_redup_02_05.jpg,validation,negatif,piring,plate,,,Draf validasi; Benda tidak ada pada gambar.
-val_kerja_terang_03_01_nama_benda,kerja_terang_03_01.jpg,validation,nama_benda,piring,plate,39,"15,244,430,324",Draf validasi.
-val_kerja_terang_03_01_atribut,kerja_terang_03_01.jpg,validation,atribut,gelas biru,blue glass,36,"199,88,136,163",Draf validasi; Pengecoh: gelas_oranye.
-val_kerja_terang_03_01_negatif,kerja_terang_03_01.jpg,validation,negatif,gelas merah,red glass,,,Draf validasi; Negatif sulit; kategori ada tetapi atribut merah tidak ada.
-val_kerja_terang_03_02_atribut,kerja_terang_03_02.jpg,validation,atribut,gelas oranye,orange glass,44,"919,151,158,172",Draf validasi; Pengecoh: gelas_biru.
-val_kerja_terang_03_02_relasi,kerja_terang_03_02.jpg,validation,relasi,gelas di kiri kotak tisu,glass to the left of the tissue box,42,"255,39,135,173",Draf validasi; Gelas oranye berada di kanan acuan.
-val_kerja_terang_03_02_negatif,kerja_terang_03_02.jpg,validation,negatif,laptop,laptop,,,Draf validasi; Benda tidak ada pada gambar.
-val_kerja_terang_03_03_nama_benda,kerja_terang_03_03.jpg,validation,nama_benda,mangkok,bowl,52,"817,327,385,310",Draf validasi.
-val_kerja_terang_03_03_relasi,kerja_terang_03_03.jpg,validation,relasi,gelas di kanan kotak tisu,glass to the right of the tissue box,50,"986,173,162,177",Draf validasi; Gelas biru berada di kiri acuan.
-val_kerja_terang_03_03_negatif,kerja_terang_03_03.jpg,validation,negatif,gelas merah,red glass,,,Draf validasi; Negatif sulit; kategori ada tetapi atribut merah tidak ada.
-val_kerja_terang_03_04_atribut,kerja_terang_03_04.jpg,validation,atribut,gelas biru,blue glass,54,"278,77,134,161",Draf validasi; Pengecoh: gelas_oranye.
-val_kerja_terang_03_04_relasi,kerja_terang_03_04.jpg,validation,relasi,gelas di kiri kotak tisu,glass to the left of the tissue box,54,"278,77,134,161",Draf validasi; Gelas oranye berada di kanan acuan.
-val_kerja_terang_03_04_negatif,kerja_terang_03_04.jpg,validation,negatif,gelas merah,red glass,,,Draf validasi; Negatif sulit; kategori ada tetapi atribut merah tidak ada.
-val_kerja_terang_03_05_nama_benda,kerja_terang_03_05.jpg,validation,nama_benda,kotak tisu,tissue box,61,"493,38,419,278",Draf validasi.
-val_kerja_terang_03_05_atribut,kerja_terang_03_05.jpg,validation,atribut,gelas oranye,orange glass,62,"917,10,129,171",Draf validasi; Pengecoh: gelas_biru.
-val_kerja_terang_03_05_negatif,kerja_terang_03_05.jpg,validation,negatif,dompet,wallet,,,Draf validasi; Benda tidak ada pada gambar.
-val_kerja_terang_05_01_nama_benda,kerja_terang_05_01.jpg,validation,nama_benda,mangkok,bowl,71,"822,191,293,235",Draf validasi.
-val_kerja_terang_05_01_atribut,kerja_terang_05_01.jpg,validation,atribut,kacamata hitam,black sunglasses,73,"298,352,270,221",Draf validasi; Pengecoh: kacamata_bening.
-val_kerja_terang_05_01_negatif,kerja_terang_05_01.jpg,validation,negatif,gelas merah,red glass,,,Draf validasi; Negatif sulit; kategori ada tetapi atribut merah tidak ada.
-val_kerja_terang_05_02_atribut,kerja_terang_05_02.jpg,validation,atribut,kacamata bening,clear eyeglasses,83,"705,464,159,239",Draf validasi; Pengecoh: kacamata_hitam.
-val_kerja_terang_05_02_relasi,kerja_terang_05_02.jpg,validation,relasi,kacamata di kiri charger putih,glasses to the left of the white charger,82,"216,366,296,194",Draf validasi; Kacamata bening berada di kanan acuan.
-val_kerja_terang_05_02_negatif,kerja_terang_05_02.jpg,validation,negatif,gunting,scissors,,,Draf validasi; Benda tidak ada pada gambar.
-val_kerja_terang_05_03_nama_benda,kerja_terang_05_03.jpg,validation,nama_benda,charger putih,white charger,90,"488,302,271,234",Draf validasi; Nama benda; hanya satu charger pada gambar.
-val_kerja_terang_05_03_relasi,kerja_terang_05_03.jpg,validation,relasi,kacamata di kanan charger putih,glasses to the right of the white charger,92,"704,420,153,226",Draf validasi; Kacamata hitam berada di kiri acuan.
-val_kerja_terang_05_03_negatif,kerja_terang_05_03.jpg,validation,negatif,gelas merah,red glass,,,Draf validasi; Negatif sulit; kategori ada tetapi atribut merah tidak ada.
-val_kerja_terang_05_04_atribut,kerja_terang_05_04.jpg,validation,atribut,gelas oranye,orange glass,95,"870,79,128,141",Draf validasi; Pengecoh: gelas_biru.
-val_kerja_terang_05_04_relasi,kerja_terang_05_04.jpg,validation,relasi,kacamata di kiri charger putih,glasses to the left of the white charger,100,"335,346,268,217",Draf validasi; Kacamata bening berada di kanan acuan.
-val_kerja_terang_05_04_negatif,kerja_terang_05_04.jpg,validation,negatif,gelas merah,red glass,,,Draf validasi; Negatif sulit; kategori ada tetapi atribut merah tidak ada.
-val_kerja_terang_05_05_nama_benda,kerja_terang_05_05.jpg,validation,nama_benda,piring,plate,105,"181,316,413,328",Draf validasi.
-val_kerja_terang_05_05_atribut,kerja_terang_05_05.jpg,validation,atribut,gelas biru,blue glass,102,"327,151,127,167",Draf validasi; Pengecoh: gelas_oranye.
-val_kerja_terang_05_05_negatif,kerja_terang_05_05.jpg,validation,negatif,laptop,laptop,,,Draf validasi; Benda tidak ada pada gambar.
+val_kerja_redup_02_01_nama_benda,kerja_redup_02_01.jpg,validation,nama_benda,dompet,wallet,1,"162,289,272,215",
+val_kerja_redup_02_01_atribut,kerja_redup_02_01.jpg,validation,atribut,botol parfum biru,blue perfume bottle,4,"629,45,109,243",Pengecoh: botol_parfum_bening.
+val_kerja_redup_02_01_negatif,kerja_redup_02_01.jpg,validation,negatif,pulpen merah,red pen,,,Negatif sulit; kategori ada tetapi atribut merah tidak ada.
+val_kerja_redup_02_02_atribut,kerja_redup_02_02.jpg,validation,atribut,pulpen hitam,black pen,13,"216,406,280,137",Pengecoh: pulpen_biru.
+val_kerja_redup_02_02_relasi,kerja_redup_02_02.jpg,validation,relasi,pulpen di kiri kunci,pen to the left of the keys,13,"216,406,280,137",Acuan kunci; pulpen biru berada di kanan acuan.
+val_kerja_redup_02_02_negatif,kerja_redup_02_02.jpg,validation,negatif,gunting,scissors,,,Benda tidak ada pada gambar.
+val_kerja_redup_02_03_nama_benda,kerja_redup_02_03.jpg,validation,nama_benda,jam tangan,wristwatch,17,"506,266,180,138",
+val_kerja_redup_02_03_relasi,kerja_redup_02_03.jpg,validation,relasi,pulpen di kiri jam tangan,pen to the left of the wristwatch,20,"355,396,220,202",Pulpen biru berada di kanan acuan.
+val_kerja_redup_02_03_negatif,kerja_redup_02_03.jpg,validation,negatif,botol parfum merah,red perfume bottle,,,Negatif sulit; kategori ada tetapi atribut merah tidak ada.
+val_kerja_redup_02_04_atribut,kerja_redup_02_04.jpg,validation,atribut,botol parfum bening,clear perfume bottle,26,"705,130,93,152",Pengecoh: botol_parfum_biru.
+val_kerja_redup_02_04_relasi,kerja_redup_02_04.jpg,validation,relasi,pulpen di kanan jam tangan,pen to the right of the wristwatch,28,"680,379,202,189",Pulpen hitam berada di kiri acuan.
+val_kerja_redup_02_04_negatif,kerja_redup_02_04.jpg,validation,negatif,pulpen merah,red pen,,,Negatif sulit; kategori ada tetapi atribut merah tidak ada.
+val_kerja_redup_02_05_nama_benda,kerja_redup_02_05.jpg,validation,nama_benda,kunci,keys,30,"331,260,275,153",
+val_kerja_redup_02_05_atribut,kerja_redup_02_05.jpg,validation,atribut,pulpen biru,blue pen,35,"772,372,259,132",Pengecoh: pulpen_hitam.
+val_kerja_redup_02_05_negatif,kerja_redup_02_05.jpg,validation,negatif,piring,plate,,,Benda tidak ada pada gambar.
+val_kerja_terang_03_01_nama_benda,kerja_terang_03_01.jpg,validation,nama_benda,piring,plate,39,"15,244,430,324",
+val_kerja_terang_03_01_atribut,kerja_terang_03_01.jpg,validation,atribut,gelas biru,blue glass,36,"199,88,136,163",Pengecoh: gelas_oranye.
+val_kerja_terang_03_01_negatif,kerja_terang_03_01.jpg,validation,negatif,gelas merah,red glass,,,Negatif sulit; kategori ada tetapi atribut merah tidak ada.
+val_kerja_terang_03_02_atribut,kerja_terang_03_02.jpg,validation,atribut,gelas oranye,orange glass,44,"919,151,158,172",Pengecoh: gelas_biru.
+val_kerja_terang_03_02_relasi,kerja_terang_03_02.jpg,validation,relasi,gelas di kiri kotak tisu,glass to the left of the tissue box,42,"255,39,135,173",Gelas oranye berada di kanan acuan.
+val_kerja_terang_03_02_negatif,kerja_terang_03_02.jpg,validation,negatif,laptop,laptop,,,Benda tidak ada pada gambar.
+val_kerja_terang_03_03_nama_benda,kerja_terang_03_03.jpg,validation,nama_benda,mangkok,bowl,52,"817,327,385,310",
+val_kerja_terang_03_03_relasi,kerja_terang_03_03.jpg,validation,relasi,gelas di kanan kotak tisu,glass to the right of the tissue box,50,"986,173,162,177",Gelas biru berada di kiri acuan.
+val_kerja_terang_03_03_negatif,kerja_terang_03_03.jpg,validation,negatif,gelas merah,red glass,,,Negatif sulit; kategori ada tetapi atribut merah tidak ada.
+val_kerja_terang_03_04_atribut,kerja_terang_03_04.jpg,validation,atribut,gelas biru,blue glass,54,"278,77,134,161",Pengecoh: gelas_oranye.
+val_kerja_terang_03_04_relasi,kerja_terang_03_04.jpg,validation,relasi,gelas di kiri kotak tisu,glass to the left of the tissue box,54,"278,77,134,161",Gelas oranye berada di kanan acuan.
+val_kerja_terang_03_04_negatif,kerja_terang_03_04.jpg,validation,negatif,gelas merah,red glass,,,Negatif sulit; kategori ada tetapi atribut merah tidak ada.
+val_kerja_terang_03_05_nama_benda,kerja_terang_03_05.jpg,validation,nama_benda,kotak tisu,tissue box,61,"493,38,419,278",
+val_kerja_terang_03_05_atribut,kerja_terang_03_05.jpg,validation,atribut,gelas oranye,orange glass,62,"917,10,129,171",Pengecoh: gelas_biru.
+val_kerja_terang_03_05_negatif,kerja_terang_03_05.jpg,validation,negatif,dompet,wallet,,,Benda tidak ada pada gambar.
+val_kerja_terang_05_01_nama_benda,kerja_terang_05_01.jpg,validation,nama_benda,mangkok,bowl,71,"822,191,293,235",
+val_kerja_terang_05_01_atribut,kerja_terang_05_01.jpg,validation,atribut,kacamata hitam,black-framed glasses,73,"298,352,270,221",Pengecoh: kacamata_bening.
+val_kerja_terang_05_01_negatif,kerja_terang_05_01.jpg,validation,negatif,gelas merah,red glass,,,Negatif sulit; kategori ada tetapi atribut merah tidak ada.
+val_kerja_terang_05_02_atribut,kerja_terang_05_02.jpg,validation,atribut,kacamata bening,clear eyeglasses,83,"705,464,159,239",Pengecoh: kacamata_hitam.
+val_kerja_terang_05_02_relasi,kerja_terang_05_02.jpg,validation,relasi,kacamata di kiri charger putih,glasses to the left of the white charger,82,"216,366,296,194",Kacamata bening berada di kanan acuan.
+val_kerja_terang_05_02_negatif,kerja_terang_05_02.jpg,validation,negatif,gunting,scissors,,,Benda tidak ada pada gambar.
+val_kerja_terang_05_03_nama_benda,kerja_terang_05_03.jpg,validation,nama_benda,charger,charger,90,"488,292,271,244",Nama benda; hanya satu charger pada gambar.
+val_kerja_terang_05_03_relasi,kerja_terang_05_03.jpg,validation,relasi,kacamata di kanan charger putih,glasses to the right of the white charger,92,"704,420,153,226",Kacamata hitam berada di kiri acuan.
+val_kerja_terang_05_03_negatif,kerja_terang_05_03.jpg,validation,negatif,gelas merah,red glass,,,Negatif sulit; kategori ada tetapi atribut merah tidak ada.
+val_kerja_terang_05_04_atribut,kerja_terang_05_04.jpg,validation,atribut,gelas oranye,orange glass,95,"870,79,128,141",Pengecoh: gelas_biru.
+val_kerja_terang_05_04_relasi,kerja_terang_05_04.jpg,validation,relasi,kacamata di kiri charger putih,glasses to the left of the white charger,100,"335,346,268,217",Kacamata bening berada di kanan acuan.
+val_kerja_terang_05_04_negatif,kerja_terang_05_04.jpg,validation,negatif,gelas merah,red glass,,,Negatif sulit; kategori ada tetapi atribut merah tidak ada.
+val_kerja_terang_05_05_nama_benda,kerja_terang_05_05.jpg,validation,nama_benda,piring,plate,105,"181,316,413,328",
+val_kerja_terang_05_05_atribut,kerja_terang_05_05.jpg,validation,atribut,gelas biru,blue glass,102,"327,151,127,167",Pengecoh: gelas_oranye.
+val_kerja_terang_05_05_negatif,kerja_terang_05_05.jpg,validation,negatif,laptop,laptop,,,Benda tidak ada pada gambar.
+val_kerja_kontras_02_01_nama_benda,kerja_kontras_02_01.jpg,validation,nama_benda,kunci,keys,115,"473,532,217,166",
+val_kerja_kontras_02_01_atribut,kerja_kontras_02_01.jpg,validation,atribut,pulpen biru,blue pen,118,"153,310,79,144",Pengecoh: pulpen_hitam.
+val_kerja_kontras_02_01_negatif,kerja_kontras_02_01.jpg,validation,negatif,gelas merah,red glass,,,Negatif sulit; kategori ada tetapi atribut tidak ada.
+val_kerja_kontras_02_02_atribut,kerja_kontras_02_02.jpg,validation,atribut,pulpen hitam,black pen,127,"1076,383,106,164",Pengecoh: pulpen_biru.
+val_kerja_kontras_02_02_relasi,kerja_kontras_02_02.jpg,validation,relasi,pulpen di kiri laptop,pen to the left of the laptop,126,"168,292,82,145",Pengecoh: pulpen_hitam.
+val_kerja_kontras_02_02_negatif,kerja_kontras_02_02.jpg,validation,negatif,gunting,scissors,,,Benda tidak ada pada gambar.
+val_kerja_kontras_02_03_nama_benda,kerja_kontras_02_03.jpg,validation,nama_benda,mouse,computer mouse,129,"975,468,108,136",
+val_kerja_kontras_02_03_relasi,kerja_kontras_02_03.jpg,validation,relasi,pulpen di kanan buku,pen to the right of the book,135,"1034,321,109,145",Pengecoh: pulpen_biru.
+val_kerja_kontras_02_03_negatif,kerja_kontras_02_03.jpg,validation,negatif,pulpen merah,red pen,,,Negatif sulit; kategori ada tetapi atribut tidak ada.
+val_kerja_kontras_02_04_atribut,kerja_kontras_02_04.jpg,validation,atribut,pulpen hitam,black pen,143,"1008,423,48,190",Pengecoh: pulpen_biru.
+val_kerja_kontras_02_04_relasi,kerja_kontras_02_04.jpg,validation,relasi,pulpen di kiri buku,pen to the left of the book,142,"83,265,142,141",Pengecoh: pulpen_hitam.
+val_kerja_kontras_02_04_negatif,kerja_kontras_02_04.jpg,validation,negatif,dompet,wallet,,,Benda tidak ada pada gambar.
+val_kerja_kontras_02_05_nama_benda,kerja_kontras_02_05.jpg,validation,nama_benda,laptop,laptop,144,"467,0,575,431",
+val_kerja_kontras_02_05_atribut,kerja_kontras_02_05.jpg,validation,atribut,pulpen biru,blue pen,150,"90,255,155,101",Pengecoh: pulpen_hitam.
+val_kerja_kontras_02_05_negatif,kerja_kontras_02_05.jpg,validation,negatif,pulpen merah,red pen,,,Negatif sulit; kategori ada tetapi atribut tidak ada.
