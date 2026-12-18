@@ -117,8 +117,8 @@ def _terjemahkan_frasa_benda(frasa_id):
     return f"{' '.join(attrs)} {matched_noun}".strip(), head
 
 
-def parse_kueri_kamus(teks_id):
-    """Parse kueri ID menjadi dict {full_en, target_en, head_noun, relasi, ref_en}."""
+def parse_kueri_kamus(teks_id, *, include_ref_head=False):
+    """Terjemahkan kueri ID. Sertakan ref_head_noun bila diminta agar format lama tetap valid."""
     s = " ".join(teks_id.strip().lower().replace("_", " ").split())
     if not s:
         raise ValueError("Kueri tidak boleh kosong")
@@ -127,13 +127,14 @@ def parse_kueri_kamus(teks_id):
         m = re.match(rf"^(.+?)\s+{re.escape(pat_id)}\s+(.+?)$", s)
         if m:
             target_en, head_noun = _terjemahkan_frasa_benda(m.group(1))
-            ref_en, _ = _terjemahkan_frasa_benda(m.group(2))
+            ref_en, ref_head = _terjemahkan_frasa_benda(m.group(2))
             return {
                 "full_en": f"{target_en} {rel_en} {ref_en}",
                 "target_en": target_en,
                 "head_noun": head_noun,
                 "relasi": rel_key,
                 "ref_en": ref_en,
+                **({"ref_head_noun": ref_head} if include_ref_head else {}),
             }
 
     target_en, head_noun = _terjemahkan_frasa_benda(s)
@@ -143,6 +144,7 @@ def parse_kueri_kamus(teks_id):
         "head_noun": head_noun,
         "relasi": None,
         "ref_en": None,
+        **({"ref_head_noun": None} if include_ref_head else {}),
     }
 
 

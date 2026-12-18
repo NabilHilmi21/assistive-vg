@@ -28,23 +28,25 @@ PILOT_SAMPLE_FILES = [
 ]
 
 
-def run_single_query(image, teks_id, model_name, th_gdino=0.25, text_th_gdino=0.25, th_owlv2=0.10, use_resolver=False, translator_mode="kamus"):
+def run_single_query(image, teks_id, model_name, th_gdino=0.25, text_th_gdino=0.25, th_owlv2=0.10, use_resolver=False, translator_mode="kamus", *, legacy_heads=False):
     """Jalankan inferensi satu kueri ID pada satu citra PIL dan kembalikan detail hasil + latency."""
     t0 = time.perf_counter()
-    parsed = parse_kueri_kamus(teks_id)
+    parsed = parse_kueri_kamus(teks_id, include_ref_head=True)
     query_en = terjemahkan_opus_mt(teks_id) if translator_mode == "opus_mt" else parsed["full_en"]
 
     t_model0 = time.perf_counter()
     if model_name == "gdino":
         if use_resolver and parsed["relasi"] and parsed["ref_en"]:
             t_dets = detect_grounding_dino(image, parsed["target_en"], th_gdino, text_th_gdino)
-            t_dets = filter_head_noun(t_dets, parsed["head_noun"])
+            t_dets = filter_head_noun(t_dets, parsed["head_noun"], watch_alias=not legacy_heads)
             r_dets = detect_grounding_dino(image, parsed["ref_en"], th_gdino, text_th_gdino)
+            if not legacy_heads:
+                r_dets = filter_head_noun(r_dets, parsed["ref_head_noun"], watch_alias=True)
             top = resolve_spatial(t_dets, r_dets, parsed["relasi"], image.width, image.height)
         else:
             dets = detect_grounding_dino(image, query_en, th_gdino, text_th_gdino)
             if translator_mode == "kamus":
-                dets = filter_head_noun(dets, parsed["head_noun"])
+                dets = filter_head_noun(dets, parsed["head_noun"], watch_alias=not legacy_heads)
             top = pilih_top1(dets)
     elif model_name == "owlv2":
         if use_resolver and parsed["relasi"] and parsed["ref_en"]:

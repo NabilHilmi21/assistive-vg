@@ -12,11 +12,13 @@ HEAD_SYNONYMS = {
 }
 
 
-def filter_head_noun(detections, head_noun):
-    """Saring deteksi (box, score, label) yang label-nya memuat kata benda utama target."""
+def filter_head_noun(detections, head_noun, *, watch_alias=False):
+    """Cocokkan kata utuh. Opsi watch_alias mengaktifkan padanan jam tangan sejak tahap 16A."""
     if not head_noun:
         return list(detections)
     target_words = HEAD_SYNONYMS.get(head_noun.lower(), {head_noun.lower()})
+    if watch_alias and head_noun.lower() in {"watch", "wristwatch"}:
+        target_words = {"watch", "wristwatch"}
     kept = []
     for det in detections:
         lbl = det["label"].lower().strip()
