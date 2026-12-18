@@ -1,0 +1,65 @@
+﻿model,split,varian,kebijakan,aturan,mode,ambang,tepat,salah_lokasi,abstensi_positif,alarm,acc1,far,relasi_tepat,relasi_salah,relasi_dijawab,acuan_ada,acuan_tepat,fallback,tercapai,rentang_seri
+owlv2,validation,A,fallback,utama,kalibrasi,0.372,21,5,14,0,0.525,0.0,7,1,8,10,7,2,True,"[[0.372, 0.373]]"
+owlv2,validation,A,fallback,utama,silang_video,,19,5,16,1,0.475,0.05,6,1,7,10,7,2,,[]
+owlv2,validation,A,fallback,far_maks_5,kalibrasi,0.237,30,7,3,1,0.75,0.05,9,1,10,10,7,2,True,"[[0.236, 0.238]]"
+owlv2,validation,A,fallback,far_maks_5,silang_video,,19,5,16,1,0.475,0.05,6,1,7,10,7,2,,[]
+owlv2,validation,A,ketat,utama,kalibrasi,0.372,20,4,16,0,0.5,0.0,6,0,6,10,7,0,True,"[[0.372, 0.373]]"
+owlv2,validation,A,ketat,utama,silang_video,,18,4,18,1,0.45,0.05,5,0,5,10,7,0,,[]
+owlv2,validation,A,ketat,far_maks_5,kalibrasi,0.237,29,6,5,1,0.725,0.05,8,0,8,10,7,0,True,"[[0.236, 0.238]]"
+owlv2,validation,A,ketat,far_maks_5,silang_video,,18,4,18,1,0.45,0.05,5,0,5,10,7,0,,[]
+owlv2,validation,B,fallback,utama,kalibrasi,0.36,21,8,11,0,0.525,0.0,5,3,8,8,4,4,True,"[[0.359, 0.361]]"
+owlv2,validation,B,fallback,utama,silang_video,,21,6,13,1,0.525,0.05,7,1,8,10,6,2,,[]
+owlv2,validation,B,fallback,far_maks_5,kalibrasi,0.29,27,7,6,1,0.675,0.05,9,1,10,10,6,2,True,"[[0.29, 0.29]]"
+owlv2,validation,B,fallback,far_maks_5,silang_video,,19,8,13,1,0.475,0.05,5,3,8,8,4,4,,[]
+owlv2,validation,B,ketat,utama,kalibrasi,0.36,20,5,15,0,0.5,0.0,4,0,4,8,4,0,True,"[[0.359, 0.361]]"
+owlv2,validation,B,ketat,utama,silang_video,,20,5,15,1,0.5,0.05,6,0,6,10,6,0,,[]
+owlv2,validation,B,ketat,far_maks_5,kalibrasi,0.29,26,6,8,1,0.65,0.05,8,0,8,10,6,0,True,"[[0.29, 0.29]]"
+owlv2,validation,B,ketat,far_maks_5,silang_video,,18,5,17,1,0.45,0.05,4,0,4,8,4,0,,[]
+owlv2,validation,C,fallback,utama,kalibrasi,0.347,21,5,14,0,0.525,0.0,6,1,7,10,6,2,True,"[[0.343, 0.351]]"
+owlv2,validation,C,fallback,utama,silang_video,,21,5,14,1,0.525,0.05,6,1,7,10,6,2,,[]
+owlv2,validation,C,fallback,far_maks_5,kalibrasi,0.245,28,7,5,1,0.7,0.05,9,1,10,10,6,2,True,"[[0.227, 0.263]]"
+owlv2,validation,C,fallback,far_maks_5,silang_video,,21,5,14,1,0.525,0.05,6,1,7,10,6,2,,[]
+owlv2,validation,C,ketat,utama,kalibrasi,0.347,20,4,16,0,0.5,0.0,5,0,5,10,6,0,True,"[[0.343, 0.351]]"
+owlv2,validation,C,ketat,utama,silang_video,,20,4,16,1,0.5,0.05,5,0,5,10,6,0,,[]
+owlv2,validation,C,ketat,far_maks_5,kalibrasi,0.245,27,6,7,1,0.675,0.05,8,0,8,10,6,0,True,"[[0.227, 0.263]]"
+owlv2,validation,C,ketat,far_maks_5,silang_video,,20,4,16,1,0.5,0.05,5,0,5,10,6,0,,[]
+owlv2,validation,D,fallback,utama,kalibrasi,0.355,20,8,12,0,0.5,0.0,5,1,6,10,6,2,True,"[[0.337, 0.373]]"
+owlv2,validation,D,fallback,utama,silang_video,,21,8,11,1,0.525,0.05,6,1,7,10,6,2,,[]
+owlv2,validation,D,fallback,far_maks_5,kalibrasi,0.286,26,8,6,1,0.65,0.05,9,1,10,10,6,2,True,"[[0.275, 0.298]]"
+owlv2,validation,D,fallback,far_maks_5,silang_video,,21,8,11,1,0.525,0.05,6,1,7,10,6,2,,[]
+owlv2,validation,D,ketat,utama,kalibrasi,0.286,25,7,8,1,0.625,0.05,8,0,8,10,6,0,True,"[[0.275, 0.298]]"
+owlv2,validation,D,ketat,utama,silang_video,,20,7,13,1,0.5,0.05,5,0,5,10,6,0,,[]
+owlv2,validation,D,ketat,far_maks_5,kalibrasi,0.286,25,7,8,1,0.625,0.05,8,0,8,10,6,0,True,"[[0.275, 0.298]]"
+owlv2,validation,D,ketat,far_maks_5,silang_video,,20,7,13,1,0.5,0.05,5,0,5,10,6,0,,[]
+gdino,validation,A,fallback,utama,kalibrasi,0.436,21,11,8,6,0.525,0.3,4,3,7,8,6,4,True,"[[0.425, 0.448]]"
+gdino,validation,A,fallback,utama,silang_video,,21,8,11,6,0.525,0.3,4,2,6,7,6,3,,[]
+gdino,validation,A,fallback,far_maks_5,kalibrasi,0.719,13,4,23,1,0.325,0.05,3,3,6,1,1,5,True,"[[0.71, 0.728]]"
+gdino,validation,A,fallback,far_maks_5,silang_video,,6,0,34,1,0.15,0.05,0,0,0,0,0,0,,[]
+gdino,validation,A,ketat,utama,kalibrasi,0.436,20,8,12,6,0.5,0.3,3,0,3,8,6,0,True,"[[0.425, 0.448]]"
+gdino,validation,A,ketat,utama,silang_video,,22,6,12,6,0.55,0.3,5,0,5,7,6,0,,[]
+gdino,validation,A,ketat,far_maks_5,kalibrasi,0.719,11,1,28,1,0.275,0.05,1,0,1,1,1,0,True,"[[0.71, 0.728]]"
+gdino,validation,A,ketat,far_maks_5,silang_video,,6,0,34,1,0.15,0.05,0,0,0,0,0,0,,[]
+gdino,validation,B,fallback,utama,kalibrasi,0.258,21,10,9,7,0.525,0.35,6,3,9,4,3,6,True,"[[0.25, 0.266]]"
+gdino,validation,B,fallback,utama,silang_video,,21,10,9,7,0.525,0.35,6,3,9,4,3,6,,[]
+gdino,validation,B,fallback,far_maks_5,kalibrasi,0.396,2,0,38,1,0.05,0.05,1,0,1,0,0,1,True,"[[0.394, 0.398]]"
+gdino,validation,B,fallback,far_maks_5,silang_video,,0,0,40,1,0.0,0.05,0,0,0,0,0,0,,[]
+gdino,validation,B,ketat,utama,kalibrasi,0.262,18,7,15,7,0.45,0.35,3,0,3,4,3,0,False,"[[0.25, 0.274]]"
+gdino,validation,B,ketat,utama,silang_video,,18,7,15,7,0.45,0.35,3,0,3,4,3,0,,[]
+gdino,validation,B,ketat,far_maks_5,kalibrasi,0.398,1,0,39,1,0.025,0.05,0,0,0,0,0,0,True,"[[0.394, 0.402]]"
+gdino,validation,B,ketat,far_maks_5,silang_video,,0,0,40,1,0.0,0.05,0,0,0,0,0,0,,[]
+gdino,validation,C,fallback,utama,kalibrasi,0.543,20,7,13,5,0.5,0.25,3,3,6,5,5,4,True,"[[0.513, 0.574]]"
+gdino,validation,C,fallback,utama,silang_video,,22,6,12,6,0.55,0.3,4,2,6,6,6,3,,[]
+gdino,validation,C,fallback,far_maks_5,kalibrasi,0.673,15,4,21,1,0.375,0.05,3,3,6,5,5,4,True,"[[0.667, 0.679]]"
+gdino,validation,C,fallback,far_maks_5,silang_video,,14,4,22,1,0.35,0.05,3,3,6,4,4,5,,[]
+gdino,validation,C,ketat,utama,kalibrasi,0.354,26,8,6,6,0.65,0.3,6,1,7,11,6,0,True,"[[0.353, 0.355]]"
+gdino,validation,C,ketat,utama,silang_video,,21,4,15,6,0.525,0.3,3,0,3,6,6,0,,[]
+gdino,validation,C,ketat,far_maks_5,kalibrasi,0.673,14,1,25,1,0.35,0.05,2,0,2,5,5,0,True,"[[0.667, 0.679]]"
+gdino,validation,C,ketat,far_maks_5,silang_video,,12,1,27,1,0.3,0.05,1,0,1,4,4,0,,[]
+gdino,validation,D,fallback,utama,kalibrasi,0.263,22,7,11,7,0.55,0.35,6,2,8,4,3,5,True,"[[0.257, 0.27]]"
+gdino,validation,D,fallback,utama,silang_video,,22,8,10,8,0.55,0.4,6,2,8,4,3,5,,[]
+gdino,validation,D,fallback,far_maks_5,kalibrasi,0.402,4,1,35,1,0.1,0.05,1,0,1,0,0,1,True,"[[0.402, 0.403]]"
+gdino,validation,D,fallback,far_maks_5,silang_video,,0,0,40,1,0.0,0.05,0,0,0,0,0,0,,[]
+gdino,validation,D,ketat,utama,kalibrasi,0.263,19,5,16,7,0.475,0.35,3,0,3,4,3,0,False,"[[0.257, 0.27]]"
+gdino,validation,D,ketat,utama,silang_video,,19,5,16,7,0.475,0.35,3,0,3,4,3,0,,[]
+gdino,validation,D,ketat,far_maks_5,kalibrasi,0.402,3,1,36,1,0.075,0.05,0,0,0,0,0,0,True,"[[0.402, 0.403]]"
+gdino,validation,D,ketat,far_maks_5,silang_video,,0,0,40,1,0.0,0.05,0,0,0,0,0,0,,[]
