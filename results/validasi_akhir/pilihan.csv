@@ -1,0 +1,9 @@
+﻿model,tahap,ambang,tepat,alarm_palsu,acc1,far,tercapai
+owlv2,A,0.372,21,0,0.525,0.0,True
+owlv2,B,0.36,21,0,0.525,0.0,True
+owlv2,C,0.347,21,0,0.525,0.0,True
+owlv2,D,0.355,20,0,0.5,0.0,True
+gdino,A,0.436,21,6,0.525,0.3,True
+gdino,B,0.258,21,7,0.525,0.35,True
+gdino,C,0.543,20,5,0.5,0.25,True
+gdino,D,0.263,22,7,0.55,0.35,True
