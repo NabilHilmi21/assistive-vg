@@ -1,0 +1,66 @@
+{
+  "split": "validation",
+  "status": "Diagnosis sebelum pemilihan konfigurasi. Tanpa pelatihan, penguncian atau inferensi test.",
+  "data": {
+    "foto": 20,
+    "video": 4,
+    "positif": 40,
+    "negatif": 20,
+    "relasi_positif": 12,
+    "relasi_negatif": 0,
+    "merah_positif": 0,
+    "merah_negatif": 12,
+    "filter_kecerahan": false,
+    "foto_di_bawah_40": 5,
+    "kueri_di_bawah_40": 15
+  },
+  "varian": {
+    "A": "Kamus, resolver, HSV dan pemeringkatan ulang",
+    "B": "A dengan templat a photo of",
+    "C": "A dengan CLAHE",
+    "D": "A dengan templat dan CLAHE"
+  },
+  "praproses": "CLAHE pada L di Lab, clipLimit 2 dan grid 8 x 8. HSV selalu pada RGB asli. Semua masukan detektor berupa citra RGB.",
+  "spasial": "OWLv2 memakai dua label sekaligus. GDINO memproses target dan acuan secara terpisah dengan filter kata benda utama termasuk watch dan wristwatch. Jika acuan tidak lolos, fallback memilih target teratas dan ketat menolak. Jika acuan lolos, resolver memakai acuan teratas.",
+  "warna": "H merah 0–9 atau 170–179, oranye 10–24, biru 90–135. S minimal 80, V minimal 45. Proporsi p minimal 2% dalam kotak terpotong batas foto. Tambahkan 0,2 kali min(p/0,1, 1). Khusus pulpen hitam gunakan pengurangan berdasarkan proporsi biru tanpa syarat minimal. Kueri relasi tidak melalui filter warna.",
+  "sumber": "Kandidat validasi_lengkap, validasi_spasial, validasi_akhir, validasi_prompt_clahe dan validasi_diagnostik. Cek foto terhadap SHA-256 dan kotak terhadap COCO. Hanya prediksi teratas untuk A biasa tanpa warna atau relasi. Gunakan seluruh kandidat tersimpan lainnya dan inferensi ulang jam tangan tahap 16A.",
+  "ambang": "Grid 0,001 dari 0,100 untuk OWLv2 atau 0,250 untuk GDINO sampai 1,000. Skor harus melewati ambang sebelum resolver atau warna. Ambang teks GDINO 0,250. Pilihan seri memakai median bawah dari seluruh titik setara.",
+  "utama": "Minimalkan FAR dengan Acc@1 minimal 50%, lalu maksimalkan Acc@1. Jika tidak tercapai, maksimalkan Acc@1 lalu minimalkan FAR. Kolom tercapai mencatat kelayakan pada data kalibrasi.",
+  "far_maks_5": "Analisis sekunder. Maksimalkan Acc@1 dengan FAR maksimal 5%, lalu minimalkan FAR. Mengizinkan satu dari 20 alarm pada validasi penuh dan nol dari 15 alarm saat memilih ambang dari tiga video.",
+  "silang_video": "Pilih ambang pada tiga video, ukur pada video yang tersisa. Ulangi empat kali per model, varian, kebijakan dan aturan. Kolom ambang ringkasan kosong karena nilainya per lipatan. Ini uji sensitivitas pemilihan ambang. Desain sebelumnya sudah menggunakan validasi.",
+  "metrik": "IoU >= 0,5 pada annotation_id. Abstensi pada positif dihitung gagal dan IoU nol. FAR hanya pada negatif. miou_cond memakai positif yang dijawab. Jam acuan dari pusat kotak COCO. cond_iou memakai deteksi tepat, cond_ch memakai pusat di dalam kotak target. Jarak hanya heuristik. Penyebut nol tidak dilaporkan.",
+  "interval": "Wilson 95% untuk proporsi dan bootstrap persentil 95% dengan 1.000 pengulangan dan seed 42 untuk mIoU. Korelasi antarframe dan seleksi pada validasi dapat membuat interval per kueri terlalu sempit.",
+  "pemeriksaan": "2.880 keputusan pada ambang lama dibandingkan dengan tahap 16A–C dari kandidat tersimpan, termasuk piksel masukan, prompt, kotak, skor, jam dan hasil. 13.216 titik grid, 32 pilihan ambang dan 128 lipatan. Lima CSV diverifikasi dengan pemutaran ulang mandiri.",
+  "latensi": {
+    "cpu": "AMD Ryzen 7 7435HS",
+    "ram_byte": 16989736960,
+    "thread": 6,
+    "batch": 1,
+    "python": "3.14.3",
+    "lingkungan": "PyTorch 2.13.0+cpu, transformers 5.27.1, OpenCV 5.0.0. Revisi model sesuai validasi_diagnostik/*_config.json.",
+    "protokol": "GDINO lalu OWLv2, A fallback pada ambang tetap 0,373 dan 0,269. Tiga pemanasan per model, lalu 20 kueri identik satu per foto dengan urutan tetap. Empat nama benda, lima atribut, empat relasi, tujuh negatif. Proses lain termasuk verifikasi CPU dapat memengaruhi waktu. Tidak mengukur variasi antarsesi. Eksekusi offline memakai HF_HUB_OFFLINE=1, OMP_NUM_THREADS=6, MKL_NUM_THREADS=6. Seluruh prediksi sampel harus cocok dengan kotak dan jam di validasi_diagnostik pada titik tetap.",
+    "forward": "Jumlah waktu forward jaringan per kueri. GDINO dua forward pada relasi. Detektor mencakup prosesor dan decoding. Total dari RGB dalam memori sampai arah dan jarak atau abstensi, tanpa membaca foto, memuat bobot, UI, dan TTS. Ringkasan median dan kuartil inklusif dalam detik.",
+    "tts": "gTTS 2.2.4 bahasa Indonesia, koneksi internet. Tiga pemanasan dan 20 kalimat sintetis, termasuk pengulangan, sampai MP3 tersedia dalam memori. Tidak mengukur waktu pemutaran. Kalimat lokasi memuat jarak dekat atau sedang. Kalimat penolakan tidak memuat jarak. Kualitas suara dan waktu pemutaran belum diuji.",
+    "pembanding": "Waktu hanya untuk varian A pada ambang tetap. Hasil kalibrasi pada ambang lain memakai kandidat tersimpan."
+  },
+  "reproduksi": [
+    "python calibrate.py --output hasil_baru",
+    "python benchmark.py gdino --output hasil_baru",
+    "python benchmark.py owlv2 --output hasil_baru",
+    "python benchmark.py tts --output hasil_baru",
+    "python benchmark.py report --output hasil_baru"
+  ],
+  "sha256_kode": {
+    "eval.py": "17a011c02c54c5347eade789efe0185d41af11956c83d3adfb2d71fc31f95741",
+    "benchmark.py": "b81df97ae70c6d7a1dea610da7da64deef1d5e81279464586698cdff2d4d40f7",
+    "calibrate.py": "86eb2d97377ed2b167220a754fd3912ec1fd4e2d366d3ec7d03d692b5f9e1cd3",
+    "src/pipeline.py": "f854b2886235aaa7e7270dba9223e8430ea5f59b2a6e0457f98ce0eb2f3d3f47",
+    "src/validation.py": "e659679e60e3fa606642993a469ffd64912bc9150706aa049e698bbcef6840fa",
+    "src/detectors.py": "b727cecb0c35df3a5fb2843c48d451d173b9ac732150bbbbf08799ddb3c740d5",
+    "src/spatial.py": "4673f1448c59a95937fd088457380159725f58537b4ac766a9de343e55a1a44e",
+    "src/translator.py": "fe21817e5ec9f66ba8aced83f53b7cda2b4ea6f2b5219bd5dd1dd0fbb6f9793f",
+    "src/geometry.py": "5b85784c56242385091446d096c976464e59578e2cbcb41212740692154129b9",
+    "src/metrics.py": "26b495fbe45cad01e59b3ad53fc8071bcc4d4b21a9af94ce36a036b6dcda0c15"
+  },
+  "normalisasi_hash": "SHA-256 berkas kode dengan akhir baris LF. Nilai waktu dapat berubah antarproses."
+}
