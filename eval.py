@@ -28,35 +28,40 @@ PILOT_SAMPLE_FILES = [
 ]
 
 
-def run_single_query(image, teks_id, model_name, th_gdino=0.25, text_th_gdino=0.25, th_owlv2=0.10, use_resolver=False, translator_mode="kamus", *, legacy_heads=False):
-    """Jalankan inferensi satu kueri ID pada satu citra PIL dan kembalikan detail hasil + latency."""
+def run_single_query(image, teks_id, model_name, th_gdino=0.25, text_th_gdino=0.25, th_owlv2=0.10,
+                     use_resolver=False, translator_mode="kamus", *, strict=False, legacy_heads=False):
+    """Jalankan kueri ID pada citra PIL.
+
+    Sejak tahap 16A Grounding DINO memeriksa kata benda target dan acuan dari kamus,
+    termasuk padanan watch/wristwatch. Dengan resolver, strict menolak relasi tanpa acuan.
+    legacy_heads hanya untuk mereproduksi kontrol historis sebelum tahap 16A.
+    """
     t0 = time.perf_counter()
     parsed = parse_kueri_kamus(teks_id, include_ref_head=True)
     query_en = terjemahkan_opus_mt(teks_id) if translator_mode == "opus_mt" else parsed["full_en"]
 
     t_model0 = time.perf_counter()
-    if model_name == "gdino":
-        if use_resolver and parsed["relasi"] and parsed["ref_en"]:
+    relational = use_resolver and parsed["relasi"] and parsed["ref_en"]
+    if relational and model_name in ("gdino", "owlv2"):
+        if model_name == "gdino":
             t_dets = detect_grounding_dino(image, parsed["target_en"], th_gdino, text_th_gdino)
             t_dets = filter_head_noun(t_dets, parsed["head_noun"], watch_alias=not legacy_heads)
             r_dets = detect_grounding_dino(image, parsed["ref_en"], th_gdino, text_th_gdino)
             if not legacy_heads:
                 r_dets = filter_head_noun(r_dets, parsed["ref_head_noun"], watch_alias=True)
-            top = resolve_spatial(t_dets, r_dets, parsed["relasi"], image.width, image.height)
         else:
-            dets = detect_grounding_dino(image, query_en, th_gdino, text_th_gdino)
-            if translator_mode == "kamus":
-                dets = filter_head_noun(dets, parsed["head_noun"], watch_alias=not legacy_heads)
-            top = pilih_top1(dets)
-    elif model_name == "owlv2":
-        if use_resolver and parsed["relasi"] and parsed["ref_en"]:
             dets = detect_owlv2(image, [parsed["target_en"], parsed["ref_en"]], th_owlv2)
             t_dets = [d for d in dets if d["label"] == parsed["target_en"]]
             r_dets = [d for d in dets if d["label"] == parsed["ref_en"]]
-            top = resolve_spatial(t_dets, r_dets, parsed["relasi"], image.width, image.height)
-        else:
-            dets = detect_owlv2(image, [query_en], th_owlv2)
-            top = pilih_top1(dets)
+        top = resolve_spatial(t_dets, r_dets, parsed["relasi"], image.width, image.height, strict=strict)
+    elif model_name == "gdino":
+        dets = detect_grounding_dino(image, query_en, th_gdino, text_th_gdino)
+        if translator_mode == "kamus":
+            dets = filter_head_noun(dets, parsed["head_noun"], watch_alias=not legacy_heads)
+        top = pilih_top1(dets)
+    elif model_name == "owlv2":
+        dets = detect_owlv2(image, [query_en], th_owlv2)
+        top = pilih_top1(dets)
     elif model_name == "yolov8":
         top = pilih_top1(detect_yolov8_coco(image, parsed["target_en"], threshold=0.25))
     else:
@@ -135,9 +140,10 @@ def _load_split_records(root: Path, split: str):
     return img_map, ann_map, rows
 
 
-def run_split_eval(root: Path, split: str, models, th_gdino=0.25, text_th_gdino=0.25, th_owlv2=0.10, use_resolver=False, translator_mode="kamus"):
+def run_split_eval(root: Path, split: str, models, th_gdino=0.25, text_th_gdino=0.25, th_owlv2=0.10,
+                   use_resolver=False, translator_mode="kamus", *, strict=False):
     img_map, ann_map, rows = _load_split_records(root, split)
-    print(f"=== EVALUASI SPLIT={split} ({len(rows)} kueri, translator={translator_mode}, resolver={use_resolver}) ===")
+    print(f"=== EVALUASI SPLIT={split} ({len(rows)} kueri, translator={translator_mode}, resolver={use_resolver}, strict={strict}) ===")
     for model_name in models:
         records = []
         lat_model, lat_total = [], []
@@ -151,7 +157,7 @@ def run_split_eval(root: Path, split: str, models, th_gdino=0.25, text_th_gdino=
                 out = run_single_query(
                     im_rgb, r["teks_id"], model_name,
                     th_gdino=th_gdino, text_th_gdino=text_th_gdino, th_owlv2=th_owlv2,
-                    use_resolver=use_resolver, translator_mode=translator_mode,
+                    use_resolver=use_resolver, translator_mode=translator_mode, strict=strict,
                 )
             lat_model.append(out["latency_model"])
             lat_total.append(out["latency_total"])
@@ -185,9 +191,13 @@ def main():
     parser.add_argument("--text-th-gdino", type=float, default=0.25)
     parser.add_argument("--th-owlv2", type=float, default=0.10)
     parser.add_argument("--resolver", action="store_true")
+    parser.add_argument("--strict", action="store_true",
+                        help="Dengan --resolver, tolak kueri relasi jika acuan tidak ditemukan")
     parser.add_argument("--use-opus-mt", action="store_true")
     parser.add_argument("--allow-test", action="store_true", help="Konfirmasi eksplisit untuk menjalankan evaluasi akhir test 1x")
     args = parser.parse_args()
+    if args.strict and (not args.resolver or args.split == "pilot" or "yolov8" in args.models):
+        parser.error("--strict memerlukan --resolver pada split validation/test dengan gdino atau owlv2")
 
     translator_mode = "opus_mt" if args.use_opus_mt else "kamus"
     if args.split == "pilot":
@@ -198,7 +208,7 @@ def main():
         run_split_eval(
             args.root, args.split, args.models,
             th_gdino=args.th_gdino, text_th_gdino=args.text_th_gdino, th_owlv2=args.th_owlv2,
-            use_resolver=args.resolver, translator_mode=translator_mode,
+            use_resolver=args.resolver, translator_mode=translator_mode, strict=args.strict,
         )
 
 

@@ -44,14 +44,17 @@ def _horiz_overlap_ratio(box_a, box_b):
     return inter_w / w_a
 
 
-def resolve_spatial(target_dets, ref_dets, relasi, W, H):
+def resolve_spatial(target_dets, ref_dets, relasi, W, H, *, strict=False):
     """Pilih kandidat target terbaik berdasar posisi relatif terhadap objek referensi Top-1.
 
-    Mengembalikan dict deteksi terpilih atau None bila tidak ada kandidat yang valid.
+    Tanpa acuan, mode bawaan memakai target Top-1. Mode strict menolak kueri relasi itu.
+    Dengan acuan, kedua mode menolak jika semua target gagal memenuhi relasi.
     """
     if not target_dets:
         return None
     ref = pilih_top1(ref_dets)
+    if strict and relasi and ref is None:
+        return None
     if ref is None or not relasi:
         return pilih_top1(target_dets)
 
