@@ -1,0 +1,26 @@
+{
+  "split": "validation",
+  "foto": 20,
+  "video": 4,
+  "positif": 40,
+  "negatif": 20,
+  "relasi_positif": 12,
+  "relasi_negatif": 0,
+  "status": "Diagnosis berpasangan pada validasi. Tanpa pemilihan ulang ambang, pengujian test, pengukuran latensi atau pelatihan.",
+  "varian": {
+    "A": "kontrol tahap 11",
+    "B": "prompt",
+    "C": "CLAHE",
+    "D": "prompt + CLAHE",
+    "utuh": "Kueri lengkap tanpa resolver, HSV, pemeringkatan ulang, templat atau CLAHE."
+  },
+  "sumber": "A memakai validasi_lengkap, validasi_spasial dan kandidat warna validasi_akhir. B–D memakai validasi_prompt_clahe. Aturan HSV dan peringkat sama dengan tahap 11 pada RGB asli. Kecerahan tidak menyaring gambar.",
+  "ambang": "Skor target dan acuan > ambang. Teks GDINO 0,25. Awal 0,100 OWLv2 dan 0,250 GDINO. Tetap 0,269 dan 0,373. Utama serta far_maks_5 diambil dari validasi_akhir/ringkasan.csv per model dan varian. Semua perbandingan di dalam pasangan menggunakan ambang yang sama.",
+  "tahap16A": "Bandingkan lama dengan fallback GDINO. Kata benda utuh wajib pada target dan acuan, watch dan wristwatch setara. Inferensi baru untuk target jam tangan A–D sama persis dengan kandidat acuan lama pada masukan identik. Prediksi historis tetap tersedia. OWLv2 sudah memisahkan label target dan acuan.",
+  "tahap16B": "Bandingkan kamus dan teks_en_gold utuh dengan filter target yang sama. Kepala frasa Inggris diturunkan dari teks Inggris. Dari 60 kueri, 47 identik memakai prediksi bersama. Inferensi baru untuk 12 relasi dengan tambahan the sebelum acuan serta satu atribut black-framed glasses menggantikan black sunglasses. Jam tangan GDINO memakai kandidat A yang diperbaiki di kedua jalur.",
+  "tahap16C": "Bandingkan fallback dengan ketat setelah koreksi. Tanpa acuan, fallback memberi target skor tertinggi jika ada dan ketat menolak. Jika acuan teratas tersedia, keduanya memilih target sesuai arah atau menolak bila tidak ada yang sesuai.",
+  "audit": "IoU target >= 0,5 terhadap annotation_id. Abstensi positif dihitung gagal dengan IoU nol. FAR hanya pada negatif. Acuan teratas diaudit sesudah keputusan terhadap satu anotasi kategori acuan per foto, termasuk saat target tidak ditemukan. Acuan tepat jika IoU >= 0,5.",
+  "acuan": "keys=kunci, wristwatch=jam_tangan, tissue box=kotak_tisu, white charger=charger_putih, laptop=laptop, book=buku_biru.",
+  "pasangan": "Kolom dibanding menyatakan pembanding dengan model, varian dan titik sama. Perubahan hasil menghitung perpindahan kategori hasil. Setiap baris ringkasan memakai 60 kueri yang sama. Kolom kosong berarti tidak berlaku.",
+  "keterbatasan": "Empat video dengan frame berkorelasi. IK 95% Wilson dan bootstrap per kueri dapat terlalu sempit. Arah jam berasal dari kotak anotasi. Semua negatif identik antarjalur dan tidak mengandung relasi. Tidak ada dasar untuk menyimpulkan dampak pada FAR relasional atau generalisasi."
+}
