@@ -3,6 +3,7 @@
 Contoh pemakaian:
     python eval.py --split pilot --limit 5
     python eval.py --split pilot --models gdino owlv2 --use-opus-mt
+    python eval.py --split validation --models owlv2 --variant A --th-owlv2 0.237 --output run.json
 """
 import argparse
 import csv
@@ -15,6 +16,7 @@ from PIL import Image
 from src.detectors import detect_grounding_dino, detect_owlv2, detect_yolov8_coco
 from src.geometry import arah_jam, coco_ke_xyxy, estimasi_jarak, format_arah_jam
 from src.metrics import evaluasi_rekaman, hitung_kecerahan
+from src.pipeline import enhance, select_candidate, template
 from src.spatial import filter_head_noun, pilih_top1, resolve_spatial
 from src.translator import gold_head, parse_kueri_kamus, terjemahkan_opus_mt
 
@@ -29,7 +31,7 @@ PILOT_SAMPLE_FILES = [
 
 
 def run_single_query(image, teks_id, model_name, th_gdino=0.25, text_th_gdino=0.25, th_owlv2=0.10,
-                     use_resolver=False, translator_mode="kamus", *, strict=False, legacy_heads=False):
+                     use_resolver=False, translator_mode="kamus", *, strict=False, legacy_heads=False, variant=None):
     """Jalankan kueri ID atau, dalam mode gold, teks Inggris acuan langsung.
 
     Sejak tahap 16A Grounding DINO memeriksa kata benda target dan acuan dari kamus,
@@ -37,6 +39,11 @@ def run_single_query(image, teks_id, model_name, th_gdino=0.25, text_th_gdino=0.
     legacy_heads hanya untuk mereproduksi kontrol historis sebelum tahap 16A.
     """
     t0 = time.perf_counter()
+    if variant is not None:
+        if (variant not in ("A", "B", "C", "D") or translator_mode != "kamus"
+                or model_name not in ("gdino", "owlv2") or legacy_heads):
+            raise ValueError("Varian A-D memerlukan kamus dan OWLv2 atau Grounding DINO")
+        use_resolver = True
     if translator_mode == "gold":
         if use_resolver or model_name not in ("gdino", "owlv2"):
             raise ValueError("Diagnosis gold memakai kueri utuh pada GDINO atau OWLv2")
@@ -46,57 +53,56 @@ def run_single_query(image, teks_id, model_name, th_gdino=0.25, text_th_gdino=0.
         parsed = parse_kueri_kamus(teks_id, include_ref_head=True)
         query_en = terjemahkan_opus_mt(teks_id) if translator_mode == "opus_mt" else parsed["full_en"]
 
-    t_model0 = time.perf_counter()
     relational = use_resolver and parsed["relasi"] and parsed["ref_en"]
-    if relational and model_name in ("gdino", "owlv2"):
-        if model_name == "gdino":
-            t_dets = detect_grounding_dino(image, parsed["target_en"], th_gdino, text_th_gdino)
-            t_dets = filter_head_noun(t_dets, parsed["head_noun"], watch_alias=not legacy_heads)
-            r_dets = detect_grounding_dino(image, parsed["ref_en"], th_gdino, text_th_gdino)
-            if not legacy_heads:
-                r_dets = filter_head_noun(r_dets, parsed["ref_head_noun"], watch_alias=True)
-        else:
-            dets = detect_owlv2(image, [parsed["target_en"], parsed["ref_en"]], th_owlv2)
-            t_dets = [d for d in dets if d["label"] == parsed["target_en"]]
-            r_dets = [d for d in dets if d["label"] == parsed["ref_en"]]
-        top = resolve_spatial(t_dets, r_dets, parsed["relasi"], image.width, image.height, strict=strict)
-    elif model_name == "gdino":
-        dets = detect_grounding_dino(image, query_en, th_gdino, text_th_gdino)
-        if translator_mode in ("kamus", "gold"):
-            dets = filter_head_noun(dets, parsed["head_noun"], watch_alias=not legacy_heads)
-        top = pilih_top1(dets)
+    prompts = [parsed["target_en"], parsed["ref_en"]] if relational else [query_en]
+    if variant in ("B", "D"):
+        prompts = [template(phrase) for phrase in prompts]
+    detector_image = enhance(image) if variant in ("C", "D") else image
+    refs = []
+    t_model0 = time.perf_counter()
+    if model_name == "gdino":
+        threshold = th_gdino
+        targets = detect_grounding_dino(detector_image, prompts[0], threshold, text_th_gdino)
+        if relational:
+            refs = detect_grounding_dino(detector_image, prompts[1], threshold, text_th_gdino)
     elif model_name == "owlv2":
-        dets = detect_owlv2(image, [query_en], th_owlv2)
-        top = pilih_top1(dets)
+        threshold = th_owlv2
+        dets = detect_owlv2(detector_image, prompts, threshold)
     elif model_name == "yolov8":
-        top = pilih_top1(detect_yolov8_coco(image, parsed["target_en"], threshold=0.25))
+        targets = detect_yolov8_coco(image, parsed["target_en"], threshold=0.25)
     else:
         raise ValueError(f"Model tidak dikenal: {model_name}")
-
     t_model = time.perf_counter() - t_model0
-    t_total = time.perf_counter() - t0
 
-    if top is None:
-        return {
-            "query_en": query_en,
-            "pred": None,
-            "arah_jam": None,
-            "arah_teks": "Objek tidak ditemukan",
-            "jarak": None,
-            "latency_model": t_model,
-            "latency_total": t_total,
-        }
+    if model_name == "gdino":
+        if relational or translator_mode in ("kamus", "gold"):
+            targets = filter_head_noun(targets, parsed["head_noun"], watch_alias=not legacy_heads)
+        if relational and not legacy_heads:
+            refs = filter_head_noun(refs, parsed["ref_head_noun"], watch_alias=True)
+    elif model_name == "owlv2":
+        targets = [d for d in dets if d["label"] == prompts[0]] if relational else dets
+        if relational:
+            refs = [d for d in dets if d["label"] == prompts[1]]
 
-    jam = arah_jam(top["box"], image.width, image.height)
-    return {
+    if variant:
+        top = select_candidate(image, teks_id, targets, refs, threshold, strict, parsed=parsed)
+    elif relational and model_name != "yolov8":
+        top = resolve_spatial(targets, refs, parsed["relasi"], image.width, image.height, strict=strict)
+    else:
+        top = pilih_top1(targets)
+
+    jam = arah_jam(top["box"], image.width, image.height) if top else None
+    result = {
         "query_en": query_en,
+        "prompts": prompts,
         "pred": top,
         "arah_jam": jam,
-        "arah_teks": format_arah_jam(jam),
-        "jarak": estimasi_jarak(top["box"], image.width, image.height),
+        "arah_teks": format_arah_jam(jam) if top else "Objek tidak ditemukan",
+        "jarak": estimasi_jarak(top["box"], image.width, image.height) if top else None,
         "latency_model": t_model,
-        "latency_total": t_total,
     }
+    result["latency_total"] = time.perf_counter() - t0
+    return result
 
 
 def run_pilot(root: Path, models, limit=5, translator_mode="kamus"):
@@ -147,9 +153,15 @@ def _load_split_records(root: Path, split: str):
 
 
 def run_split_eval(root: Path, split: str, models, th_gdino=0.25, text_th_gdino=0.25, th_owlv2=0.10,
-                   use_resolver=False, translator_mode="kamus", *, strict=False):
+                   use_resolver=False, translator_mode="kamus", *, strict=False, variant=None, output=None):
+    if output is not None and output.exists():
+        raise FileExistsError(output)
+    use_resolver = use_resolver or variant is not None
     if translator_mode == "gold" and split != "validation":
         raise ValueError("Diagnosis gold hanya untuk validasi")
+    report = dict(split=split, translator=translator_mode, resolver=use_resolver, strict=strict,
+                  variant=variant, th_gdino=th_gdino, text_th_gdino=text_th_gdino, th_owlv2=th_owlv2,
+                  models={})
     img_map, ann_map, rows = _load_split_records(root, split)
     print(f"=== EVALUASI SPLIT={split} ({len(rows)} kueri, translator={translator_mode}, resolver={use_resolver}, strict={strict}) ===")
     for model_name in models:
@@ -159,17 +171,27 @@ def run_split_eval(root: Path, split: str, models, th_gdino=0.25, text_th_gdino=
             fname = r["image"].strip()
             img_info = img_map[fname]
             img_path = root / split / "images" / fname
-            gt_box = None if r["tipe"].strip() == "negatif" else coco_ke_xyxy(ann_map[int(r["annotation_id"])]["bbox"])
+            gt_box = None
+            if r["tipe"].strip() != "negatif":
+                ann = ann_map[int(r["annotation_id"])]
+                if ann["image_id"] != img_info["id"]:
+                    raise ValueError(f"Anotasi tidak sesuai foto {fname}")
+                gt_box = coco_ke_xyxy(ann["bbox"])
             with Image.open(img_path) as im:
                 im_rgb = im.convert("RGB")
                 out = run_single_query(
                     im_rgb, r["teks_en_gold" if translator_mode == "gold" else "teks_id"], model_name,
                     th_gdino=th_gdino, text_th_gdino=text_th_gdino, th_owlv2=th_owlv2,
-                    use_resolver=use_resolver, translator_mode=translator_mode, strict=strict,
+                    use_resolver=use_resolver, translator_mode=translator_mode, strict=strict, variant=variant,
                 )
             lat_model.append(out["latency_model"])
             lat_total.append(out["latency_total"])
             records.append({
+                **out,
+                "image": fname,
+                "query_id": r["query_id"],
+                "teks_id": r["teks_id"],
+                "annotation_id": r["annotation_id"],
                 "tipe": r["tipe"].strip(),
                 "pred_box": None if out["pred"] is None else out["pred"]["box"],
                 "gt_box": gt_box,
@@ -178,6 +200,7 @@ def run_split_eval(root: Path, split: str, models, th_gdino=0.25, text_th_gdino=
             })
 
         summary = evaluasi_rekaman(records)
+        report["models"][model_name] = dict(metrics=summary, records=records)
         acc, lo, hi = summary["acc1"]
         ch, ch_lo, ch_hi = summary["center_hit"]
         far, f_lo, f_hi = summary["far"]
@@ -185,8 +208,15 @@ def run_split_eval(root: Path, split: str, models, th_gdino=0.25, text_th_gdino=
             f"\n[{model_name}] pos={summary['n_pos']} neg={summary['n_neg']} | "
             f"Acc@1={acc:.3f} [{lo:.3f},{hi:.3f}] | Center-hit={ch:.3f} [{ch_lo:.3f},{ch_hi:.3f}] | "
             f"FAR={far:.3f} [{f_lo:.3f},{f_hi:.3f}] | "
-            f"Median latency model={statistics.median(lat_model):.2f}s total={statistics.median(lat_total):.2f}s"
+            f"mIoU={summary['miou_e2e'][0]:.3f} | Jam tepat={summary['jam_exact_e2e'][0]:.3f} | "
+            f"Jam +/-1={summary['jam_pm1_e2e'][0]:.3f} | "
+            f"Median detektor={statistics.median(lat_model):.2f}s total={statistics.median(lat_total):.2f}s"
         )
+    if output is not None:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with output.open("x", encoding="utf-8") as f:
+            json.dump(report, f, ensure_ascii=False, indent=2, allow_nan=False)
+    return report
 
 
 def main():
@@ -199,6 +229,9 @@ def main():
     parser.add_argument("--text-th-gdino", type=float, default=0.25)
     parser.add_argument("--th-owlv2", type=float, default=0.10)
     parser.add_argument("--resolver", action="store_true")
+    parser.add_argument("--variant", choices=list("ABCD"),
+                        help="A resolver + HSV + peringkat, B tambah templat, C tambah CLAHE, D tambah keduanya")
+    parser.add_argument("--output", type=Path, help="Berkas JSON baru untuk konfigurasi, prediksi dan metrik")
     parser.add_argument("--strict", action="store_true",
                         help="Dengan --resolver, tolak kueri relasi jika acuan tidak ditemukan")
     language = parser.add_mutually_exclusive_group()
@@ -206,6 +239,12 @@ def main():
     language.add_argument("--gold", action="store_true", help="Jalankan teks Inggris acuan utuh pada validasi")
     parser.add_argument("--allow-test", action="store_true", help="Konfirmasi eksplisit untuk menjalankan evaluasi akhir test 1x")
     args = parser.parse_args()
+    if args.variant:
+        if args.split == "pilot" or args.use_opus_mt or args.gold or "yolov8" in args.models:
+            parser.error("--variant memerlukan kueri kamus validation/test dengan gdino atau owlv2")
+        args.resolver = True
+    if args.output and args.split == "pilot":
+        parser.error("--output hanya untuk validation/test")
     if args.strict and (not args.resolver or args.split == "pilot" or "yolov8" in args.models):
         parser.error("--strict memerlukan --resolver pada split validation/test dengan gdino atau owlv2")
 
@@ -221,6 +260,7 @@ def main():
             args.root, args.split, args.models,
             th_gdino=args.th_gdino, text_th_gdino=args.text_th_gdino, th_owlv2=args.th_owlv2,
             use_resolver=args.resolver, translator_mode=translator_mode, strict=args.strict,
+            variant=args.variant, output=args.output,
         )
 
 
