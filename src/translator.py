@@ -148,6 +148,15 @@ def parse_kueri_kamus(teks_id, *, include_ref_head=False):
     }
 
 
+def gold_head(teks_en):
+    """Kata utama dari pola Inggris bank validasi, tanpa mengakses kueri Indonesia."""
+    target = re.split(r"\s+to the (?:left|right) of\s+", teks_en.strip().lower(), maxsplit=1)[0]
+    if not target:
+        raise ValueError("Teks Inggris acuan kosong")
+    noun = target.split()[-1]
+    return {"wristwatch": "watch", "eyeglasses": "glasses", "sunglasses": "glasses"}.get(noun, noun)
+
+
 def terjemahkan_kamus(teks_id):
     """Kembalikan terjemahan Bahasa Inggris memakai kamus frasa/pola."""
     return parse_kueri_kamus(teks_id)["full_en"]

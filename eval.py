@@ -16,7 +16,7 @@ from src.detectors import detect_grounding_dino, detect_owlv2, detect_yolov8_coc
 from src.geometry import arah_jam, coco_ke_xyxy, estimasi_jarak, format_arah_jam
 from src.metrics import evaluasi_rekaman, hitung_kecerahan
 from src.spatial import filter_head_noun, pilih_top1, resolve_spatial
-from src.translator import parse_kueri_kamus, terjemahkan_opus_mt
+from src.translator import gold_head, parse_kueri_kamus, terjemahkan_opus_mt
 
 # 5 sampel lintas benda untuk smoke test pilot (raw_images) sesuai SOP Fase 4
 PILOT_SAMPLE_FILES = [
@@ -30,15 +30,21 @@ PILOT_SAMPLE_FILES = [
 
 def run_single_query(image, teks_id, model_name, th_gdino=0.25, text_th_gdino=0.25, th_owlv2=0.10,
                      use_resolver=False, translator_mode="kamus", *, strict=False, legacy_heads=False):
-    """Jalankan kueri ID pada citra PIL.
+    """Jalankan kueri ID atau, dalam mode gold, teks Inggris acuan langsung.
 
     Sejak tahap 16A Grounding DINO memeriksa kata benda target dan acuan dari kamus,
     termasuk padanan watch/wristwatch. Dengan resolver, strict menolak relasi tanpa acuan.
     legacy_heads hanya untuk mereproduksi kontrol historis sebelum tahap 16A.
     """
     t0 = time.perf_counter()
-    parsed = parse_kueri_kamus(teks_id, include_ref_head=True)
-    query_en = terjemahkan_opus_mt(teks_id) if translator_mode == "opus_mt" else parsed["full_en"]
+    if translator_mode == "gold":
+        if use_resolver or model_name not in ("gdino", "owlv2"):
+            raise ValueError("Diagnosis gold memakai kueri utuh pada GDINO atau OWLv2")
+        query_en = teks_id.strip()
+        parsed = {"head_noun": gold_head(query_en)}
+    else:
+        parsed = parse_kueri_kamus(teks_id, include_ref_head=True)
+        query_en = terjemahkan_opus_mt(teks_id) if translator_mode == "opus_mt" else parsed["full_en"]
 
     t_model0 = time.perf_counter()
     relational = use_resolver and parsed["relasi"] and parsed["ref_en"]
@@ -56,7 +62,7 @@ def run_single_query(image, teks_id, model_name, th_gdino=0.25, text_th_gdino=0.
         top = resolve_spatial(t_dets, r_dets, parsed["relasi"], image.width, image.height, strict=strict)
     elif model_name == "gdino":
         dets = detect_grounding_dino(image, query_en, th_gdino, text_th_gdino)
-        if translator_mode == "kamus":
+        if translator_mode in ("kamus", "gold"):
             dets = filter_head_noun(dets, parsed["head_noun"], watch_alias=not legacy_heads)
         top = pilih_top1(dets)
     elif model_name == "owlv2":
@@ -142,6 +148,8 @@ def _load_split_records(root: Path, split: str):
 
 def run_split_eval(root: Path, split: str, models, th_gdino=0.25, text_th_gdino=0.25, th_owlv2=0.10,
                    use_resolver=False, translator_mode="kamus", *, strict=False):
+    if translator_mode == "gold" and split != "validation":
+        raise ValueError("Diagnosis gold hanya untuk validasi")
     img_map, ann_map, rows = _load_split_records(root, split)
     print(f"=== EVALUASI SPLIT={split} ({len(rows)} kueri, translator={translator_mode}, resolver={use_resolver}, strict={strict}) ===")
     for model_name in models:
@@ -155,7 +163,7 @@ def run_split_eval(root: Path, split: str, models, th_gdino=0.25, text_th_gdino=
             with Image.open(img_path) as im:
                 im_rgb = im.convert("RGB")
                 out = run_single_query(
-                    im_rgb, r["teks_id"], model_name,
+                    im_rgb, r["teks_en_gold" if translator_mode == "gold" else "teks_id"], model_name,
                     th_gdino=th_gdino, text_th_gdino=text_th_gdino, th_owlv2=th_owlv2,
                     use_resolver=use_resolver, translator_mode=translator_mode, strict=strict,
                 )
@@ -193,13 +201,17 @@ def main():
     parser.add_argument("--resolver", action="store_true")
     parser.add_argument("--strict", action="store_true",
                         help="Dengan --resolver, tolak kueri relasi jika acuan tidak ditemukan")
-    parser.add_argument("--use-opus-mt", action="store_true")
+    language = parser.add_mutually_exclusive_group()
+    language.add_argument("--use-opus-mt", action="store_true")
+    language.add_argument("--gold", action="store_true", help="Jalankan teks Inggris acuan utuh pada validasi")
     parser.add_argument("--allow-test", action="store_true", help="Konfirmasi eksplisit untuk menjalankan evaluasi akhir test 1x")
     args = parser.parse_args()
     if args.strict and (not args.resolver or args.split == "pilot" or "yolov8" in args.models):
         parser.error("--strict memerlukan --resolver pada split validation/test dengan gdino atau owlv2")
 
-    translator_mode = "opus_mt" if args.use_opus_mt else "kamus"
+    if args.gold and (args.split != "validation" or args.resolver or "yolov8" in args.models):
+        parser.error("--gold memerlukan --split validation tanpa resolver, dengan gdino atau owlv2")
+    translator_mode = "gold" if args.gold else "opus_mt" if args.use_opus_mt else "kamus"
     if args.split == "pilot":
         run_pilot(args.root, args.models, limit=args.limit, translator_mode=translator_mode)
     else:
