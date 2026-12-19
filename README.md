@@ -6,7 +6,7 @@ Proyek Visi Komputer Universitas Telkom ini membandingkan OWLv2 Base Patch-16 En
 
 ![OWLv2 menandai gelas biru di kiri atas foto dan menampilkan arah jam 11](assets/arah-meja.png)
 
-[Instalasi](#instalasi-di-windows) · [Cara pakai](#cara-pakai) · [Hasil](#hasil-uji) · [Pemecahan masalah](#pemecahan-masalah) · [Artikel](paper/Artikel_Pencarian_Benda.pdf)
+[Instalasi](#instalasi-di-windows) · [Cara pakai](#cara-pakai) · [Hasil](#hasil-uji) · [Pemecahan masalah](#pemecahan-masalah)
 
 ## Instalasi di Windows
 
@@ -78,7 +78,7 @@ Data berasal dari 14 video pada satu meja kerja. Lima foto dari setiap video mas
 
 IoU mengukur luas irisan kotak prediksi dan kotak anotasi dibagi luas gabungannya. Pada kueri positif yang tidak dijawab, IoU bernilai nol. Dua benda bisa berada di sektor jam yang sama. Akibatnya, jawaban arah dapat benar meskipun sistem salah memilih benda.
 
-Dalam [pengukuran waktu terpisah](results/validasi_18/latensi.csv) pada 20 kueri validasi setelah tiga pemanasan, median waktu per kueri mencapai 7,55 detik untuk OWLv2 dan 14,88 detik untuk Grounding DINO. Pengukuran memakai Ryzen 7 7435HS, RAM 16 GB, enam utas CPU dan satu foto per proses. Waktu ini mencakup pemrosesan foto RGB di memori hingga jawaban, tanpa pemuatan model, antarmuka, atau suara. [Catatan metode](results/validasi_18/metode.json) menjelaskan urutan pengukuran.
+Dalam pengukuran waktu terpisah pada 20 kueri validasi setelah tiga pemanasan, median waktu per kueri mencapai 7,55 detik untuk OWLv2 dan 14,88 detik untuk Grounding DINO. Pengukuran memakai Ryzen 7 7435HS, RAM 16 GB, enam utas CPU dan satu foto per proses. Waktu ini mencakup pemrosesan foto RGB di memori hingga jawaban, tanpa pemuatan model, antarmuka, atau suara.
 
 **Batas penggunaan.** Arah acuan dihitung dari anotasi foto. Pengujian belum mengukur posisi fisik atau keberhasilan pengguna tunanetra menjangkau benda. Hasil pada satu meja belum tentu berlaku di tempat lain.
 
@@ -89,24 +89,11 @@ Dalam [pengukuran waktu terpisah](results/validasi_18/latensi.csv) pada 20 kueri
 | [app.py](app.py), [app.css](app.css), [.streamlit/config.toml](.streamlit/config.toml) | Antarmuka, tampilan, dan pengaturan server lokal |
 | [src/](src/) | Detektor, kamus, pemilihan kandidat, geometri, metrik, dan suara |
 | [eval.py](eval.py), [calibrate.py](calibrate.py), [freeze.py](freeze.py) | Fungsi inferensi, pemilihan ambang, dan pemeriksaan konfigurasi yang juga dipakai aplikasi |
-| [scripts/](scripts/) | Persiapan model, ekstraksi foto, dan pemeriksaan data |
-| [dataset/](dataset/) | Foto validasi dan uji, anotasi COCO, metadata, serta kueri. Folder `raw_images` berisi foto percobaan awal |
-| [results/](results/) | Konfigurasi terkunci, eksperimen validasi, dan hasil uji akhir |
-| [paper/](paper/) | Artikel dan lampiran evaluasi dalam format Word dan PDF |
+| [scripts/prepare_models.py](scripts/prepare_models.py) | Unduhan dan pemeriksaan bobot kedua model |
+| [dataset/](dataset/) | Foto validasi dan uji, anotasi COCO, metadata, dan kueri. Aplikasi memakai satu foto validasi sebagai contoh |
+| [results/konfigurasi_final.json](results/konfigurasi_final.json) | Konfigurasi yang diperiksa saat menyiapkan model dan menjalankan pencarian |
 
-## Memeriksa data dan hasil
-
-Buka [ringkasan](results/test_final/ringkasan.csv), [hasil per kueri](results/test_final/per_kueri.csv), atau [metrik per kelompok](results/test_final/metrik.csv). [Lampiran evaluasi](paper/Lampiran_Evaluasi.pdf) memuat interval kepercayaan dan rincian per video.
-
-Untuk memeriksa dataset, konfigurasi kedua model, dan menghitung ulang tabel dari prediksi tersimpan, jalankan perintah berikut setelah menyiapkan **kedua** model.
-
-```powershell
-.\.venv\Scripts\python.exe scripts/qc_dataset.py
-.\.venv\Scripts\python.exe freeze.py
-.\.venv\Scripts\python.exe report_test.py --output local/cek-hasil
-```
-
-Gunakan folder keluaran baru setiap kali menjalankan [report_test.py](report_test.py). Skrip membaca [prediksi asli](results/test_final/hasil.json) tanpa mengulang inferensi. Gunakan data validasi untuk mencoba parameter baru agar data uji tetap terpisah.
+Untuk memeriksa kedua model setelah instalasi, jalankan kembali `python -m scripts.prepare_models` dari lingkungan virtual. Setiap model yang lolos pemeriksaan akan ditandai dengan pesan `siap`.
 
 ## Pemecahan masalah
 
