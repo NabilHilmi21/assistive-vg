@@ -1,0 +1,60 @@
+.stMainBlockContainer {
+    max-width: 1150px;
+    padding: 1.75rem 2rem;
+}
+[data-testid="stHeader"] { background: transparent; height: 0; }
+.brand, .guide { display: flex; align-items: center; }
+.brand {
+    gap: .75rem;
+    font-size: 1.25rem;
+    font-weight: 750;
+    color: #00695c;
+    letter-spacing: -.04em;
+}
+.stMain h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 2.65rem);
+    letter-spacing: -.045em;
+    padding: 1rem 0 .5rem;
+}
+.st-key-photo, .st-key-search {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    border: 1px solid #d7e2df;
+    height: 100%;
+}
+[data-testid="stLayoutWrapper"]:has(> .st-key-search) { flex: 1; }
+.st-key-search { justify-content: space-between; gap: 1.5rem; }
+.stMain [data-testid="stWidgetLabel"] p, .stMain button p {
+    font-size: 1rem;
+    font-weight: 620;
+}
+.stMain button, .stMain input { min-height: 2.75rem; }
+.stMain [data-testid="stBaseButton-primary"] { min-height: 3.25rem; }
+.stMain [data-testid="stCaptionContainer"] { opacity: 1; }
+.stMain [data-testid="stCaptionContainer"] p {
+    font-size: .94rem;
+    color: #475f61;
+}
+.stMain [data-testid="stImage"] img {
+    border-radius: .6rem;
+    max-height: 52vh;
+    object-fit: contain;
+}
+.guide {
+    gap: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    background: #e2f2ec;
+    border-radius: 1rem;
+}
+.guide img { flex-shrink: 0; }
+.guide h2 { font-size: 1.4rem; padding: 0; margin: 0; letter-spacing: -.02em; }
+.guide p { margin: .35rem 0 0; font-size: 1.05rem; }
+@media(max-width: 760px) {
+    .stMainBlockContainer { padding: 1.25rem 1rem; }
+    .st-key-photo, .st-key-search, .guide { padding: 1rem; }
+    .guide { gap: .75rem; }
+    .guide img { width: 64px; height: 64px; }
+    .guide h2 { font-size: 1.15rem; }
+}
