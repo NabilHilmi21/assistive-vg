@@ -2,7 +2,7 @@
 /docs/
 /materi-lms/
 /local/
-/paper/Catatan_Presentasi.*
+/paper/
 ~$*
 /dataset/*.zip
 
@@ -10,12 +10,19 @@
 /tests/
 .coverage
 htmlcov/
-/results/validasi_awal/
-/results/validasi_*/*.html
-/results/test_final/prediksi/
-/results/test_final/hasil.lock
-/results/**/*.part
-/results/test_final/visualisasi.html
+
+# Eksperimen dan evaluasi lokal
+/results/*
+!/results/konfigurasi_final.json
+/report_test.py
+/ablate18.py
+/benchmark.py
+/benchmark18.py
+/src/ablation_metrics.py
+/src/extension18.py
+/scripts/qc_dataset.py
+/scripts/video_extractor.py
+/dataset/raw_images/
 
 # Rekaman kamera asli
 videos/
