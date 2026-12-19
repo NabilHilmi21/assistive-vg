@@ -1,0 +1,3 @@
+﻿model,split,positif,negatif,tepat,salah_lokasi,terlewat,alarm,ditolak_benar,acc1,far,miou_e2e,center_hit,jam_exact_e2e,jam_pm1_e2e
+owlv2,test,200,50,112,27,61,1,49,0.56,0.02,0.5133195988438406,0.595,0.575,0.625
+gdino,test,200,50,97,29,74,5,45,0.485,0.1,0.45413913747615914,0.5,0.5,0.555
