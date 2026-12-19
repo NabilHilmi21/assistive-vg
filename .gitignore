@@ -1,21 +1,30 @@
-# Dokumen-dokumen & materi internal
-/docs
-/materi-lms
+# Materi kuliah, catatan pribadi, dan arsip lokal
+/docs/
+/materi-lms/
+/local/
+/paper/Catatan_Presentasi.*
+~$*
+/dataset/*.zip
 
-# Internal tests & coverage
-/tests
+# Pengujian internal dan keluaran sementara
+/tests/
 .coverage
 htmlcov/
+/results/validasi_awal/
+/results/validasi_*/*.html
+/results/test_final/prediksi/
+/results/test_final/hasil.lock
+/results/**/*.part
+/results/test_final/visualisasi.html
 
-# Video files (rekaman mentah kamera)
+# Rekaman kamera asli
 videos/
-scripts/videos/
 *.mp4
 *.mov
 *.avi
 *.mkv
 
-# Python & Environment
+# Python dan lingkungan lokal
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -28,6 +37,8 @@ venv/
 env/
 .env
 .env.*
+!.env.example
+.streamlit/secrets.toml
 
 # IDE, OS, DB & Tool outputs
 .vscode/
@@ -50,7 +61,7 @@ CLAUDE.md
 GEMINI.md
 .playwright-mcp/
 
-# Model weights
+# Bobot model
 *.pt
 *.pth
 *.safetensors
