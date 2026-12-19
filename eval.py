@@ -7,6 +7,7 @@ Contoh pemakaian:
 """
 import argparse
 import csv
+import hashlib
 import json
 import statistics
 import time
@@ -31,7 +32,8 @@ PILOT_SAMPLE_FILES = [
 
 
 def run_single_query(image, teks_id, model_name, th_gdino=0.25, text_th_gdino=0.25, th_owlv2=0.10,
-                     use_resolver=False, translator_mode="kamus", *, strict=False, legacy_heads=False, variant=None):
+                     use_resolver=False, translator_mode="kamus", *, strict=False, legacy_heads=False,
+                     variant=None, snapshot_path=None):
     """Jalankan kueri ID atau, dalam mode gold, teks Inggris acuan langsung.
 
     Sejak tahap 16A Grounding DINO memeriksa kata benda target dan acuan dari kamus,
@@ -59,15 +61,16 @@ def run_single_query(image, teks_id, model_name, th_gdino=0.25, text_th_gdino=0.
         prompts = [template(phrase) for phrase in prompts]
     detector_image = enhance(image) if variant in ("C", "D") else image
     refs = []
+    source = {"model_id": str(snapshot_path)} if snapshot_path else {}
     t_model0 = time.perf_counter()
     if model_name == "gdino":
         threshold = th_gdino
-        targets = detect_grounding_dino(detector_image, prompts[0], threshold, text_th_gdino)
+        targets = detect_grounding_dino(detector_image, prompts[0], threshold, text_th_gdino, **source)
         if relational:
-            refs = detect_grounding_dino(detector_image, prompts[1], threshold, text_th_gdino)
+            refs = detect_grounding_dino(detector_image, prompts[1], threshold, text_th_gdino, **source)
     elif model_name == "owlv2":
         threshold = th_owlv2
-        dets = detect_owlv2(detector_image, prompts, threshold)
+        dets = detect_owlv2(detector_image, prompts, threshold, **source)
     elif model_name == "yolov8":
         targets = detect_yolov8_coco(image, parsed["target_en"], threshold=0.25)
     else:
@@ -152,8 +155,58 @@ def _load_split_records(root: Path, split: str):
     return img_map, ann_map, rows
 
 
+def checkpoint(path, key, predict):
+    """Simpan prediksi per kueri agar interupsi tidak mengulang kueri yang selesai."""
+    def checksum(data):
+        return hashlib.sha256(json.dumps(data, sort_keys=True, allow_nan=False).encode()).hexdigest()
+
+    if path.exists():
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        if saved.pop("sha256") != checksum(saved) or saved["key"] != key:
+            raise ValueError(f"Prediksi tersimpan tidak cocok {path}")
+        return saved["result"]
+    data = dict(key=key, result=predict())
+    partial = path.with_suffix(".part")
+    partial.write_text(json.dumps(dict(data, sha256=checksum(data))), encoding="utf-8")
+    partial.replace(path)
+    return data["result"]
+
+
 def run_split_eval(root: Path, split: str, models, th_gdino=0.25, text_th_gdino=0.25, th_owlv2=0.10,
-                   use_resolver=False, translator_mode="kamus", *, strict=False, variant=None, output=None):
+                   use_resolver=False, translator_mode="kamus", *, strict=False, variant=None, output=None,
+                   allow_test=False):
+    if split == "test":
+        if not allow_test:
+            raise ValueError("Evaluasi test memerlukan kunci dan konfirmasi eksplisit")
+        import freeze
+        from filelock import FileLock
+
+        cfg = freeze.verify()
+        lock_hash = freeze.digest(freeze.LOCK)
+        output = Path("results/test_final/hasil.json")
+        output.parent.mkdir(parents=True, exist_ok=True)
+        variant, = {m["varian"] for m in cfg["model"].values()}
+        policy, = {m["kebijakan"] for m in cfg["model"].values()}
+        with FileLock(output.with_suffix(".lock")).acquire(blocking=False):
+            return _evaluate(
+                freeze.ROOT, split, list(cfg["model"]),
+                th_gdino=cfg["model"]["gdino"]["ambang"], th_owlv2=cfg["model"]["owlv2"]["ambang"],
+                text_th_gdino=cfg["pipeline"]["text_th_gdino"], translator_mode=cfg["pipeline"]["translator_mode"],
+                use_resolver=cfg["pipeline"]["use_resolver"], strict=policy == "ketat", variant=variant,
+                output=output, snapshots={m: freeze.snapshot(w) for m, w in cfg["model"].items()},
+                lock_hash=lock_hash, plan=cfg["uji"],
+            )
+    if split != "validation":
+        raise ValueError("Split tidak dikenal")
+    return _evaluate(root, split, models, th_gdino=th_gdino, text_th_gdino=text_th_gdino,
+                     th_owlv2=th_owlv2, use_resolver=use_resolver, translator_mode=translator_mode,
+                     strict=strict, variant=variant, output=output, snapshots={}, lock_hash=None, plan=None)
+
+
+def _evaluate(root, split, models, *, th_gdino, text_th_gdino, th_owlv2, use_resolver,
+              translator_mode, strict, variant, output, snapshots, lock_hash, plan):
+    if split == "test" and not lock_hash:
+        raise ValueError("Kunci wajib untuk test")
     if output is not None and output.exists():
         raise FileExistsError(output)
     use_resolver = use_resolver or variant is not None
@@ -163,6 +216,14 @@ def run_split_eval(root: Path, split: str, models, th_gdino=0.25, text_th_gdino=
                   variant=variant, th_gdino=th_gdino, text_th_gdino=text_th_gdino, th_owlv2=th_owlv2,
                   models={})
     img_map, ann_map, rows = _load_split_records(root, split)
+    if lock_hash:
+        if (len(rows) != plan["positif"] + plan["negatif"] or len(img_map) != plan["foto"]
+                or len({r["query_id"] for r in rows}) != len(rows)
+                or sum(r["tipe"] == "negatif" for r in rows) != plan["negatif"]):
+            raise ValueError("Data uji berbeda dari rencana")
+        report["sha256_kunci"] = lock_hash
+        cache = output.parent / "prediksi"
+        cache.mkdir(parents=True, exist_ok=True)
     print(f"=== EVALUASI SPLIT={split} ({len(rows)} kueri, translator={translator_mode}, resolver={use_resolver}, strict={strict}) ===")
     for model_name in models:
         records = []
@@ -177,13 +238,20 @@ def run_split_eval(root: Path, split: str, models, th_gdino=0.25, text_th_gdino=
                 if ann["image_id"] != img_info["id"]:
                     raise ValueError(f"Anotasi tidak sesuai foto {fname}")
                 gt_box = coco_ke_xyxy(ann["bbox"])
-            with Image.open(img_path) as im:
-                im_rgb = im.convert("RGB")
-                out = run_single_query(
-                    im_rgb, r["teks_en_gold" if translator_mode == "gold" else "teks_id"], model_name,
-                    th_gdino=th_gdino, text_th_gdino=text_th_gdino, th_owlv2=th_owlv2,
-                    use_resolver=use_resolver, translator_mode=translator_mode, strict=strict, variant=variant,
-                )
+            def predict():
+                with Image.open(img_path) as im:
+                    return run_single_query(
+                        im.convert("RGB"), r["teks_en_gold" if translator_mode == "gold" else "teks_id"], model_name,
+                        th_gdino=th_gdino, text_th_gdino=text_th_gdino, th_owlv2=th_owlv2,
+                        use_resolver=use_resolver, translator_mode=translator_mode, strict=strict, variant=variant,
+                        snapshot_path=snapshots.get(model_name),
+                    )
+
+            if lock_hash:
+                path = cache / f"{model_name}_{len(records):03d}.json"
+                out = checkpoint(path, [lock_hash, model_name, r["query_id"]], predict)
+            else:
+                out = predict()
             lat_model.append(out["latency_model"])
             lat_total.append(out["latency_total"])
             records.append({
@@ -214,13 +282,17 @@ def run_split_eval(root: Path, split: str, models, th_gdino=0.25, text_th_gdino=
         )
     if output is not None:
         output.parent.mkdir(parents=True, exist_ok=True)
-        with output.open("x", encoding="utf-8") as f:
+        destination = output.with_suffix(".part") if lock_hash else output
+        with destination.open("w" if lock_hash else "x", encoding="utf-8") as f:
             json.dump(report, f, ensure_ascii=False, indent=2, allow_nan=False)
+        if lock_hash:
+            output.hardlink_to(destination)
+            destination.unlink()
     return report
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Evaluasi pipeline Visual Grounding & Arah Jam")
+    parser = argparse.ArgumentParser(description="Evaluasi pipeline Visual Grounding & Arah Jam", allow_abbrev=False)
     parser.add_argument("--root", type=Path, default=Path("dataset"))
     parser.add_argument("--split", choices=["pilot", "validation", "test"], default="pilot")
     parser.add_argument("--models", nargs="+", choices=["gdino", "owlv2", "yolov8"], default=["gdino", "owlv2"])
@@ -239,6 +311,12 @@ def main():
     language.add_argument("--gold", action="store_true", help="Jalankan teks Inggris acuan utuh pada validasi")
     parser.add_argument("--allow-test", action="store_true", help="Konfirmasi eksplisit untuk menjalankan evaluasi akhir test 1x")
     args = parser.parse_args()
+    if args.split == "test":
+        locked = argparse.ArgumentParser(description="Evaluasi terkunci tanpa opsi tambahan", allow_abbrev=False)
+        locked.add_argument("--split", choices=["test"], required=True)
+        locked.add_argument("--allow-test", action="store_true", required=True)
+        locked.parse_args()
+        return run_split_eval(args.root, "test", args.models, allow_test=True)
     if args.variant:
         if args.split == "pilot" or args.use_opus_mt or args.gold or "yolov8" in args.models:
             parser.error("--variant memerlukan kueri kamus validation/test dengan gdino atau owlv2")
@@ -254,8 +332,6 @@ def main():
     if args.split == "pilot":
         run_pilot(args.root, args.models, limit=args.limit, translator_mode=translator_mode)
     else:
-        if args.split == "test" and not args.allow_test:
-            raise SystemExit("DITOLAK: Jangan menyentuh --split test sebelum kalibrasi validation dibekukan. Tambahkan --allow-test hanya untuk evaluasi akhir 1x.")
         run_split_eval(
             args.root, args.split, args.models,
             th_gdino=args.th_gdino, text_th_gdino=args.text_th_gdino, th_owlv2=args.th_owlv2,

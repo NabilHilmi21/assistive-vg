@@ -1,5 +1,6 @@
 # Versi terpin sesuai lingkungan lokal (Python 3.14.3, CPU)
 torch==2.13.0
+filelock==3.32.0
 torchvision==0.28.0
 transformers==5.27.1
 sentencepiece==0.2.3
