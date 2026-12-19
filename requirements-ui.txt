@@ -1,0 +1,4 @@
+# Dependensi antarmuka di luar konfigurasi evaluasi.
+-r requirements.txt
+starlette==1.3.1
+requests==2.32.5
