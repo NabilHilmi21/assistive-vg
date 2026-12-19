@@ -1,0 +1,89 @@
+{
+  "split": "validation",
+  "sha256_kunci_v1": "844fca2fa66cd7b2c7b1bebcfd05432a87941fb7e30b1e649ea4f26e4560bde6",
+  "status": "Eksplorasi setelah melihat validasi. Tidak ada pelatihan atau inferensi test.",
+  "data": "20 foto dari 4 video, masing-masing 10 kueri positif dan 5 negatif per video. 12 kueri negatif mengandung merah, tanpa kueri positif merah atau negatif relasi.",
+  "kalibrasi": "Ambang hasil pilihan tahap 16 pada keempat video. Hasil optimistis karena data dipakai kembali.",
+  "silang_video": "Gunakan ambang tahap 16 dari tiga video pada video tersisa, ulangi empat kali. Varian dan mekanisme tetap. Ini sensitivitas pemilihan ambang, bukan uji independen atau pengukuran ambang tetap. Filter dominasi diterapkan sesudah pemilihan ambang.",
+  "ambang": "Kolom ambang memuat keempat ambang sumber untuk kueri itu. Aturan utama meminimalkan alarm dengan Acc@1 minimal 50%, lalu memaksimalkan deteksi tepat. Khusus owl_A, maksimalkan deteksi tepat dengan FAR maksimal 5%, lalu minimalkan alarm. Anggaran ini mengizinkan 1 alarm dari 20 saat kalibrasi dan 0 dari 15 saat pemilihan di tiga video.",
+  "sumber": "Kandidat tersimpan dibaca melalui src.validation. Keempat prediksi sumber setiap kueri dan mode dicocokkan dengan validasi_pipeline/per_kueri.csv. Foto dan kotak diperiksa terhadap v1.",
+  "konfigurasi": {
+    "owl_v1": {
+      "model": "owlv2",
+      "varian": "C",
+      "ketat": false,
+      "ambang_kalibrasi": 0.347
+    },
+    "owl_A": {
+      "model": "owlv2",
+      "varian": "A",
+      "ketat": false,
+      "ambang_kalibrasi": 0.237
+    },
+    "gdino_v1": {
+      "model": "gdino",
+      "varian": "C",
+      "ketat": false,
+      "ambang_kalibrasi": 0.543
+    },
+    "gdino_ketat": {
+      "model": "gdino",
+      "varian": "C",
+      "ketat": true,
+      "ambang_kalibrasi": 0.354
+    }
+  },
+  "varian": "A memakai kamus, resolver, HSV dan pemeringkatan ulang. C menambahkan CLAHE. Ambang teks GDINO 0,25. Kebijakan ketat menolak relasi tanpa acuan. Kebijakan lain memakai target teratas.",
+  "kontrol": "gdino_ketat_ambang_v1 dan gdino_fallback_ambang_ketat menyilangkan kebijakan acuan dan ambang untuk memisahkan pengaruh keduanya. gdino_v1_warna menambahkan dominasi pada v1.",
+  "tahap_18A": "gdino_dominan menambahkan verifikasi warna setelah gdino_ketat. Untuk kata merah, oranye, biru, warna kueri harus memiliki proporsi terbesar di antara tiga warna HSV dalam kotak pada foto asli. Jika seri, dahulukan merah, oranye, lalu biru. Tidak ada penggantian kotak.",
+  "tahap_18B": "cascade mempertahankan hasil owl_v1. Hanya saat abstensi, coba owl_A dan ambil kotaknya jika gdino_v1 menjawab dengan IoU antarprediksi minimal 0,5. tanpa_konfirmasi menerima langsung owl_A. tanpa_iou cukup mensyaratkan jawaban gdino_v1.",
+  "metrik": "IoU minimal 0,5 terhadap target COCO untuk Acc@1. Abstensi positif bernilai nol. FAR hanya pada negatif. Arah jam dari kotak acuan mengukur galat lokasi gambar. cond_iou bersyarat deteksi benar, cond_ch bersyarat center-hit, miou_cond hanya saat menjawab positif. Interval 95% Wilson untuk proporsi, bootstrap 1.000 kali seed 42 untuk rerata IoU. Penyebut nol dikosongkan. Korelasi frame dan seleksi dapat mempersempit interval secara semu.",
+  "benchmark": "Protokol sesi asli pada Ryzen 7 7435HS, RAM 16989736960 byte, CPU 6 thread, batch 1, lingkungan v1. Urutan gdino_dominan, cascade, gdino_v1. Pemanasan pada indeks 1, 5, 6 (mulai 0), lalu 20 kueri benchmark.sample yang sama. OWL v1 diukur dari panggilan pertama cascade. forward menjumlahkan waktu jaringan, detektor termasuk prosesor dan dekode. Total dari RGB dalam memori hingga lokasi atau abstensi, tanpa muat model, UI, TTS, atau pembacaan foto. Median dan kuartil inklusif dalam detik. Sesi pertama mengukur gdino_dominan hingga selesai. Seri cascade yang terputus dikecualikan seluruhnya. Sesi kedua mengulang cascade dari pemanasan dan mengukur gdino_v1. Beban latar dan perbedaan sesi dapat memengaruhi waktu.",
+  "jalur": "Jumlah panggilan detektor per kueri. Urutannya owl_v1, owl_A, gdino_v1. Median tambahan dihitung dari selisih waktu total dan panggilan pertama per kueri. Subkelompok hanya deskriptif.",
+  "keputusan": "Bandingkan gdino_dominan dengan gdino_v1 dan cascade dengan owl_v1. Kedua mode harus menambah jumlah deteksi tepat secara total dan pada minimal dua video, tanpa menaikkan total salah lokasi atau alarm di masing-masing mode. Aturan eksploratif tahap 18.",
+  "memenuhi_syarat": {
+    "gdino_dominan": false,
+    "cascade": false
+  },
+  "tindak_lanjut": "Pertahankan v1",
+  "reproduksi": [
+    "python ablate18.py --output hasil_baru",
+    "python benchmark18.py --output hasil_baru --systems gdino_dominan",
+    "python benchmark18.py --output hasil_baru --systems cascade gdino_v1",
+    "python ablate18.py --report --output hasil_baru"
+  ],
+  "jalur_cascade_detik": [
+    {
+      "panggilan": 1,
+      "n": 8,
+      "median_total": 6.993124249999994,
+      "median_tambahan": 1.8050000051061943e-05
+    },
+    {
+      "panggilan": 2,
+      "n": 7,
+      "median_total": 15.144581399999993,
+      "median_tambahan": 7.564049599999976
+    },
+    {
+      "panggilan": 3,
+      "n": 5,
+      "median_total": 31.864334999999983,
+      "median_tambahan": 23.859747499999912
+    }
+  ],
+  "sha256_lf": {
+    "ablate18.py": "7eb61f3a1e4f4c96011ae7e4fdcca049eab98dd8813712d0fb9d546402350632",
+    "benchmark18.py": "5c116d75d71a6be3f02184fe822856c22c32a817becb72097a8c016b7baec519",
+    "benchmark.py": "b81df97ae70c6d7a1dea610da7da64deef1d5e81279464586698cdff2d4d40f7",
+    "extension18.py": "3aa396760427a44e4fb77eb18e5040475c4718eb71bfa9f9f652fba5b831361b",
+    "ablation_metrics.py": "8d05aec8cbaf5ef01d664a2962d0383b178225fb03b8405a98dbb8f6e8fff2f6",
+    "latensi.csv": "18adb036226b63b6048e25a8e7b2b7f0c0869a32bb6b151763344537a95ed348",
+    "metrik.csv": "89c813d1f2c210fd6a6bc01326255c853d2af4ba6c72bcd46f9f2df6395c7a38",
+    "per_kueri.csv": "70b82628d489c832c5a66db6ddf81ffef3f598553dc67d2715fc1976feb73b44",
+    "ringkasan.csv": "89ec8c8ec740d897f856c12ccf14174229cdbb6e5b5170ba0b68a30c9d05e11c",
+    "latensi_gdino_dominan.jsonl": "dabfc2c0d1b3813f13b3be0d58a22203f7d3e51b93826933af0407117019f056",
+    "latensi_cascade.jsonl": "c4b88a3c75b8512ff8919d1055218d857e24fe3fc4da42efe7f1ca22915656d0",
+    "latensi_gdino_v1.jsonl": "7b8de5dfff79f3a1319176b787ba3e84582c7cdba986e40b372b7ac0cb46ef0d"
+  }
+}
