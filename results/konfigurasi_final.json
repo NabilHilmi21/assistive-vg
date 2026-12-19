@@ -1,0 +1,236 @@
+{
+  "seleksi": "Hanya validation, 40 positif dan 20 negatif dari empat video. Test hanya diperiksa integritas berkasnya.",
+  "utama": "Acc@1 minimal 50%, alarm paling sedikit, lalu deteksi tepat terbanyak. Median bawah ambang seri per konfigurasi.",
+  "seri": "Tahap 17, setelah melihat validasi. Pilih rentang kontinu terlebar di sekitar ambang seri pada grid 0,001. Aturan FAR maksimal 5% hanya eksplorasi.",
+  "batasan": "Rentang ini mengukur sensitivitas terhadap ambang pada validasi. Hasil dapat berubah pada video lain.",
+  "model": {
+    "owlv2": {
+      "varian": "C",
+      "kebijakan": "fallback",
+      "ambang": 0.347,
+      "tepat": 21,
+      "alarm": 0,
+      "rentang": [
+        0.343,
+        0.351
+      ],
+      "seri": [
+        {
+          "varian": "A",
+          "kebijakan": "fallback",
+          "ambang": 0.372,
+          "tepat": 21,
+          "alarm": 0,
+          "rentang": [
+            0.372,
+            0.373
+          ]
+        },
+        {
+          "varian": "B",
+          "kebijakan": "fallback",
+          "ambang": 0.36,
+          "tepat": 21,
+          "alarm": 0,
+          "rentang": [
+            0.359,
+            0.361
+          ]
+        },
+        {
+          "varian": "C",
+          "kebijakan": "fallback",
+          "ambang": 0.347,
+          "tepat": 21,
+          "alarm": 0,
+          "rentang": [
+            0.343,
+            0.351
+          ]
+        }
+      ],
+      "id": "google/owlv2-base-patch16-ensemble",
+      "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+      "sha256_snapshot": {
+        "added_tokens.json": "e5dc0da35d20111e8ff3fdfc03682beca23d5f94ed74331bce81786b2636a24f",
+        "config.json": "ba9df8c25a4b8461887dd0a93d9252c9cd84697fe8d49a9d8794ce409af9acb2",
+        "merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+        "model.safetensors": "e1e130b9e404cf91a75ad45644c1da9d7fa5284085eecc864266a6923efb99e7",
+        "preprocessor_config.json": "cf3e396635b797ee1a464e1b2836e98748f8edac19e89aaa2c93b55ac15b0064",
+        "special_tokens_map.json": "d6e2b9cf664efbad2d22998b8d3da986abcbeed3e0825ad33605c9401f9cf73e",
+        "tokenizer_config.json": "b55cda6198e152ded427c8a9b3faf1cccf27a7fa080697a62f6ff143f511f44f",
+        "vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349"
+      }
+    },
+    "gdino": {
+      "varian": "C",
+      "kebijakan": "fallback",
+      "ambang": 0.543,
+      "tepat": 20,
+      "alarm": 5,
+      "rentang": [
+        0.513,
+        0.574
+      ],
+      "seri": [
+        {
+          "varian": "C",
+          "kebijakan": "fallback",
+          "ambang": 0.543,
+          "tepat": 20,
+          "alarm": 5,
+          "rentang": [
+            0.513,
+            0.574
+          ]
+        }
+      ],
+      "id": "IDEA-Research/grounding-dino-tiny",
+      "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+      "sha256_snapshot": {
+        "added_tokens.json": "909e96cb32d92ce728a01bc99850cbba26196d74115c17ebeb019275412588f2",
+        "config.json": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a",
+        "model.safetensors": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3",
+        "preprocessor_config.json": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "tokenizer_config.json": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      }
+    }
+  },
+  "lingkungan": {
+    "python": "3.14.3",
+    "torch": "2.13.0+cpu",
+    "device": "cpu",
+    "thread": 6,
+    "batch": 1,
+    "offline": true,
+    "paket": {
+      "filelock": "3.32.0",
+      "torchvision": "0.28.0",
+      "transformers": "5.27.1",
+      "huggingface-hub": "2.4.0",
+      "tokenizers": "0.23.3",
+      "safetensors": "0.8.0",
+      "numpy": "2.3.5",
+      "pillow": "12.3.0",
+      "opencv-python": "5.0.0.93"
+    }
+  },
+  "pipeline": {
+    "translator_mode": "kamus",
+    "use_resolver": true,
+    "legacy_heads": false,
+    "text_th_gdino": 0.25,
+    "filter_kecerahan": false,
+    "skor": ">",
+    "iou_min": 0.5,
+    "dead_zone": 0.1,
+    "C": "CLAHE Lab L 2,0 grid 8x8, HSV pada RGB asli dan pemeringkatan ulang tanpa templat",
+    "fallback": "Pilih target teratas jika acuan tidak lolos"
+  },
+  "uji": {
+    "split": "test",
+    "positif": 200,
+    "negatif": 50,
+    "foto": 50,
+    "video": 10
+  },
+  "sha256_teks_lf_foto_biner": {
+    "calibrate.py": "86eb2d97377ed2b167220a754fd3912ec1fd4e2d366d3ec7d03d692b5f9e1cd3",
+    "dataset/metadata.csv": "917eace27607e2208bad91e56dc00502fc35f0b476b37499906ffd36991cfbf3",
+    "dataset/queries.csv": "6801dabad26dcb4410531c3cb46c532fd12fe8e634cd689215ffb51f55fa568a",
+    "dataset/test/annotations_test.json": "133f09ec2b8c582f8f9786d57166f9096bbba7bdd454c78aa4a9b548721c32a8",
+    "dataset/validation/annotations_val.json": "76ff5cd42b3781c68701089fba4d68cb0ee13d100de06798f5421f91f0655868",
+    "eval.py": "54236fedcf597be4679151acc60e7ea2ce11e41787fbb0c31c809a7032b3a908",
+    "freeze.py": "43ec7d73d0eaa172f9e0e92ae5b7e9af9e5fe0a473d3f153b97158b6939777c8",
+    "requirements.txt": "189786fec7bd56c6306b98d94fedccb68b8c191af534c6d55c8b4dbdb22dc69a",
+    "results/validasi_diagnostik/gdino_config.json": "9f4a9aa2c6c5ea2f256583c47e8a6093c7598c1a223dcd20f2bccb460900d49d",
+    "results/validasi_diagnostik/owlv2_config.json": "90c576b356367703b1115bb34e6ce8bbe9bd47ee3f8efa885f4e7cdf78bfc96c",
+    "results/validasi_pipeline/metode.json": "133373eb6360e0e993c2761c92ff8f8ddc5a581841a0bbe33ef55b29cf35d58f",
+    "results/validasi_pipeline/metrik.csv": "84cbe0ecd227c9a904ce5c84e919c26c8104bed288f33a00eab637e3bd9f6cd2",
+    "results/validasi_pipeline/per_kueri.csv": "d55a77a04e36526b2dcf6c8de573dd1d5d05690df9c4c8374cdcd0ae20ae772f",
+    "results/validasi_pipeline/pilihan.csv": "d9ade5c50a2d331bedefd3e3d0d9b846d23f71edb313cee2b84b62a9faf6716d",
+    "results/validasi_pipeline/silang_video.csv": "f87ba2d3c371458928fdab9fed33af584ff54dcf7e81bbb9af7ef8cd0629b0e2",
+    "results/validasi_pipeline/sweep.csv": "d740ed6cd67480f6e2501568360e4e259235f8a639abffd8f85da514b53a15a6",
+    "src/__init__.py": "fdeec53dcade345c0f4c8a5a7dec426dededf35a8d04e5d078d4e4c0833ee91d",
+    "src/detectors.py": "b727cecb0c35df3a5fb2843c48d451d173b9ac732150bbbbf08799ddb3c740d5",
+    "src/geometry.py": "5b85784c56242385091446d096c976464e59578e2cbcb41212740692154129b9",
+    "src/metrics.py": "26b495fbe45cad01e59b3ad53fc8071bcc4d4b21a9af94ce36a036b6dcda0c15",
+    "src/pipeline.py": "f854b2886235aaa7e7270dba9223e8430ea5f59b2a6e0457f98ce0eb2f3d3f47",
+    "src/spatial.py": "4673f1448c59a95937fd088457380159725f58537b4ac766a9de343e55a1a44e",
+    "src/translator.py": "fe21817e5ec9f66ba8aced83f53b7cda2b4ea6f2b5219bd5dd1dd0fbb6f9793f",
+    "src/validation.py": "e659679e60e3fa606642993a469ffd64912bc9150706aa049e698bbcef6840fa",
+    "dataset/validation/images/kerja_kontras_02_01.jpg": "40dc14597a8cd7d8073b0eda542a37f080ca2283e69a1ff72754496ce5eccf5d",
+    "dataset/validation/images/kerja_kontras_02_02.jpg": "9bb8ae289e64ba8263eab13c89d77e35b0fed6a909bd071caad3e15b373c9dc6",
+    "dataset/validation/images/kerja_kontras_02_03.jpg": "bc904cf430c0f180d856c2cdb71d7314f2909a872eb02174d246499d896f4aee",
+    "dataset/validation/images/kerja_kontras_02_04.jpg": "30abb08ff569626f6573d6132569ecdde2d19ed6b52ef85133815a6595f12506",
+    "dataset/validation/images/kerja_kontras_02_05.jpg": "7eb455707ecd56d913a0ae01adbbd6650a4b55c94f00689035e329e8b90ffcfc",
+    "dataset/validation/images/kerja_redup_02_01.jpg": "69a10235b895bf9d098d92173e0248159c173cfbecf485008632629ce42d67cb",
+    "dataset/validation/images/kerja_redup_02_02.jpg": "b65233dc5dfcb6d7c082f7ff87b5e445d710eab56848a5949f10bff265852c73",
+    "dataset/validation/images/kerja_redup_02_03.jpg": "4bf8bab4cffd3a78daa373e6d0166ae1587943ceee5f37486c317647cd1d44c4",
+    "dataset/validation/images/kerja_redup_02_04.jpg": "ed1f97cd166c46057986e376427ac79a578b43bec8756f5023532fd7066daad1",
+    "dataset/validation/images/kerja_redup_02_05.jpg": "9f2253351a83b1404417244f7bd47a79ba863e9ae5c04f465ab373245c557415",
+    "dataset/validation/images/kerja_terang_03_01.jpg": "642d6b232e18ee7acc2066e42138797903231760016db554cad7af3279678385",
+    "dataset/validation/images/kerja_terang_03_02.jpg": "6fe8da5676ac08e972e56c815e19080f97e8e42ab82b767b56d103a799469cc0",
+    "dataset/validation/images/kerja_terang_03_03.jpg": "da5d579a1876634f1be858a19a1a758eb687695ac7905d96cbb0eca2c22d71bf",
+    "dataset/validation/images/kerja_terang_03_04.jpg": "44cb6a900aada3e7c100e6db87e1e8388b8c5113b4bed13626287619a838bc7d",
+    "dataset/validation/images/kerja_terang_03_05.jpg": "debe56c2d08b0f0a721fdf6d811295ad57b89c3460a506c73a5a76b85a19c0d7",
+    "dataset/validation/images/kerja_terang_05_01.jpg": "4b852d37c8c365c345e222958337e0206bb99bd22479b40f9d25510809176582",
+    "dataset/validation/images/kerja_terang_05_02.jpg": "31f16b724c5a0b4aa59175c2061ac10e8d44cb27417b792a9ecd0e1bd4d4992e",
+    "dataset/validation/images/kerja_terang_05_03.jpg": "f35d13d0ef0881d03c7b2c65e25419875260805a0020e396587d790529aad8de",
+    "dataset/validation/images/kerja_terang_05_04.jpg": "5ca6fe4b39dbbc43fa59c67b50719b988d74b01632535c0a44047f32f29dee7c",
+    "dataset/validation/images/kerja_terang_05_05.jpg": "7011db72304a29d07d3468e7fe7325d1a9da61205963a9e2510efc6d838f4b5e",
+    "dataset/test/images/kerja_kontras_01_01.jpg": "684bb4935fbbf6d5c453db2e2cbde5a4ce3baf3e14d2a8a0ca338488a68bf209",
+    "dataset/test/images/kerja_kontras_01_02.jpg": "a9c55bd434d207ecbb12e01ff6bd3a1a92afb9d3b15f57a99ed17bc4a5693885",
+    "dataset/test/images/kerja_kontras_01_03.jpg": "1ec9047a018a76f2be4a1572c5eb45a33087ace6432f067073a0f783df1b0e4b",
+    "dataset/test/images/kerja_kontras_01_04.jpg": "4e3debae6441285f681c9f54f725b92e659fc3ca95a57ac5e4cdb685f39834a4",
+    "dataset/test/images/kerja_kontras_01_05.jpg": "99f2f1d9fe20545ceb99f62ab84a3ff8916b28b8f622334a2e89bdc3ad3ad6e0",
+    "dataset/test/images/kerja_kontras_03_01.jpg": "4c33ce085f5de5378f9edbdc6bf841b3af9cc31b5934737eca53a54763acdc23",
+    "dataset/test/images/kerja_kontras_03_02.jpg": "3c27f810270431ee24e8fd12716720495dacd247c7a746bbd2970f329b71d6a4",
+    "dataset/test/images/kerja_kontras_03_03.jpg": "517c0c9d58bc559e90e6cb208b1abbae4392e00766c66d0d410eaec536ae231e",
+    "dataset/test/images/kerja_kontras_03_04.jpg": "6a1d958d6d9f6d1c0f4c891776a05af3745f05212dc3c7786cffbba79b887d60",
+    "dataset/test/images/kerja_kontras_03_05.jpg": "daf908959f4d630fdca9ac8918d5cf34b4f6736417f93dc1baf09257fb2f9956",
+    "dataset/test/images/kerja_redup_01_01.jpg": "a2294919349235d986cc10593ca1789e81a66b411b69331afe5b7c1af2c5a691",
+    "dataset/test/images/kerja_redup_01_02.jpg": "40c3654265a89de24fc6b83d5392a292d0f111b24d5deedf8dac8b228a9a2346",
+    "dataset/test/images/kerja_redup_01_03.jpg": "4220c8866f0e6429eb47e279f7496b5bf8b981e9b36e5caefd700aab75697d86",
+    "dataset/test/images/kerja_redup_01_04.jpg": "1692db8c72fd98440f435f3fc583a2de7c99bad94e2f63a21559c391538a01a8",
+    "dataset/test/images/kerja_redup_01_05.jpg": "4a9f58d08d5c89c69e51f7af4c1accd6ab989d0fdb46517a8af72bf8b785e5e5",
+    "dataset/test/images/kerja_redup_03_01.jpg": "613f3a543d091c6dce44636eef5d8b2a70da4cb67454fae6f9def1c9a6f2a70d",
+    "dataset/test/images/kerja_redup_03_02.jpg": "b9b5139e7420d20f891c1a8363bba8f487af3adc42124c01631a751bb6599da2",
+    "dataset/test/images/kerja_redup_03_03.jpg": "6147b1299e7f818761c45708376168d8eb8a639e715d6c2929bc7ea3b95d1528",
+    "dataset/test/images/kerja_redup_03_04.jpg": "21dd03d3e8dc673acd989cbf6ce3e30d99167f95000522f740fc2dd96bd0cc99",
+    "dataset/test/images/kerja_redup_03_05.jpg": "e890bd64b8f98f6cf329c5005bf526cad49bb8801472c2acd023b3b37978bf17",
+    "dataset/test/images/kerja_terang_01_01.jpg": "7e7f004d764cebe088a45d415a1ec5df17480e29d74f4a7db6d90036802c14a7",
+    "dataset/test/images/kerja_terang_01_02.jpg": "eef62f6acdbcf100145454339863f0077174631fad26140cd11355915c0c7342",
+    "dataset/test/images/kerja_terang_01_03.jpg": "53f3372fb0eb36806ef3019c897cd8abc710bd6582358bbe92a879bf041d9948",
+    "dataset/test/images/kerja_terang_01_04.jpg": "663ebcaeabf800094cfbb262375627b34823c97dd6c3d39a0e76a3e933bf9196",
+    "dataset/test/images/kerja_terang_01_05.jpg": "ee7584981805e6a00f925b8f081ced064a16d3fdec2f4b2e1456932b579cf611",
+    "dataset/test/images/kerja_terang_02_01.jpg": "924b264cb301ce2c903aa5528d489893355b1d807985b8e671c3fda59fbfd752",
+    "dataset/test/images/kerja_terang_02_02.jpg": "9579b816722a4ac9264c8076fb2ddd92ff18b3253e61409cd970d99d21878259",
+    "dataset/test/images/kerja_terang_02_03.jpg": "bc6fe4bbfd51846a2bb8e300541a74eebc39e68771cf27e7ed9afa2b1594d081",
+    "dataset/test/images/kerja_terang_02_04.jpg": "8e27cff7970bc3f864c7cac739134a964ebf856d5352e23f9528cfebea06fe88",
+    "dataset/test/images/kerja_terang_02_05.jpg": "90b06c1e0bbbcf09238a1e6bc1716f602ec6dba1b537725733a6181cdbdb6ccc",
+    "dataset/test/images/kerja_terang_04_01.jpg": "b0882fbec5ff439f32e7bd16c48bee3252fb1685357668845377d3278943cc8d",
+    "dataset/test/images/kerja_terang_04_02.jpg": "8e1d006c463c14cbc721e6eb296c521c2cd42319cacea4ff36fa2939858cdf16",
+    "dataset/test/images/kerja_terang_04_03.jpg": "003bfbde7a7d6914c07480d34297395c8e924b6744c8d6666930dd68eb9ba5af",
+    "dataset/test/images/kerja_terang_04_04.jpg": "99f0a60965a6f461a6310e4845c799c6dd7c979cfe4fac5990b10aaefec6f8f9",
+    "dataset/test/images/kerja_terang_04_05.jpg": "3b9fab43fdf31cffb6a10ad24022d8b3602ca775253ed2a6eaf8bf42f3e15699",
+    "dataset/test/images/kerja_terang_06_01.jpg": "808883cd910e7cb67cd6aab23f8d803df9be4d7aae3136fdc026d111a6a6686c",
+    "dataset/test/images/kerja_terang_06_02.jpg": "097b5d03361470c8c3e24a6e920a7151970557c3791f53e82df18ef815eb2f48",
+    "dataset/test/images/kerja_terang_06_03.jpg": "18bc336d041a93e66617c6b911817f8184b1fd4a32390c4a556dfea016ccf410",
+    "dataset/test/images/kerja_terang_06_04.jpg": "d073c0bc823bd343c5a5a52345cc9d0e3f7afdf937bcd64984ab7b8b7e4d9855",
+    "dataset/test/images/kerja_terang_06_05.jpg": "cb5a73f61089e18e68c4dccb6fb2fa152fcfaeb391557caccf7a0998e4222070",
+    "dataset/test/images/kerja_terang_07_01.jpg": "ec1c2977b9ccadca5cda40f0a6562bfd0c9615a8696f62954d228123c68f5188",
+    "dataset/test/images/kerja_terang_07_02.jpg": "b5403391f948ba38a8a83586afa09ab96c72e64f786f9dc8123b32185cca37a0",
+    "dataset/test/images/kerja_terang_07_03.jpg": "ed2e4331889b310b22d505996566494d2f59995c1954d97faafbeba7a3b635c4",
+    "dataset/test/images/kerja_terang_07_04.jpg": "88c20da25fe4a48eefabe79405007cbeafc5f75e4731562bec7e85f54639a6df",
+    "dataset/test/images/kerja_terang_07_05.jpg": "fb3a3926f59d3d278d98c9c8bcdeca8983295fc8cb643a0e7bf0021e6d84322a",
+    "dataset/test/images/kerja_terang_08_01.jpg": "4ce1f0d258084269f7be09c12761953850f339a93209a3fda6485c3151af1295",
+    "dataset/test/images/kerja_terang_08_02.jpg": "a17aaa8136c34faed90a37f1c4eefb5dab0ef7ebadb421fe61a96b7344830098",
+    "dataset/test/images/kerja_terang_08_03.jpg": "9f73486fe1b2e71d3d4c6b35a98d548d30dd3d1bdbad8e2667aed65e1daa9c96",
+    "dataset/test/images/kerja_terang_08_04.jpg": "cae470248a57d9507dc486b99c77dd1b4e800c9994f6d081d11107695dd67eb0",
+    "dataset/test/images/kerja_terang_08_05.jpg": "0501a9a483b354fe2cea7f36c77ddcfb892792944cdc35403a6a076fd0383cd9"
+  }
+}
