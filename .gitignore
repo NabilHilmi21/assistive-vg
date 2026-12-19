@@ -40,7 +40,7 @@ env/
 !.env.example
 .streamlit/secrets.toml
 
-# IDE, OS, DB & Tool outputs
+# Editor, sistem operasi, dan berkas sementara
 .vscode/
 .idea/
 *.log
@@ -51,15 +51,6 @@ temp/
 Thumbs.db
 desktop.ini
 .DS_Store
-
-# Agent & MCP temporary artifacts
-/.agents
-/.claude
-/.gemini
-AGENTS.md
-CLAUDE.md
-GEMINI.md
-.playwright-mcp/
 
 # Bobot model
 *.pt
